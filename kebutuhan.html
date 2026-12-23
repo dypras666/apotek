@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebutuhan perangkat | Apotek</title>
+<meta name="description" content="Kebutuhan aplikasi Apotek: Windows 10 atau 11, macOS 13 ke atas, iPhone dan iPad dengan iOS 17, jaringan, printer struk, label, dan pemindai barcode.">
+<link rel="canonical" href="https://dypras666.github.io/apotek/kebutuhan.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Kebutuhan perangkat">
+<meta property="og:description" content="Kebutuhan aplikasi Apotek: Windows 10 atau 11, macOS 13 ke atas, iPhone dan iPad dengan iOS 17, jaringan, printer struk, label, dan pemindai barcode.">
+<meta property="og:url" content="https://dypras666.github.io/apotek/kebutuhan.html">
+<meta property="og:image" content="https://dypras666.github.io/apotek/gambar/bagikan.png">
+<meta name="theme-color" content="#0E4A3F">
+<link rel="icon" href="gambar/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="gaya.css">
+<script type="module" src="js/situs.js"></script>
+<script type="module" src="js/kebutuhan.js"></script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas botol">
+  <div class="lebar">
+    <a class="merek" href="./">Apotek</a>
+    <button class="tombol-menu" type="button" popovertarget="menu">Menu</button>
+    <nav class="menu" id="menu" popover aria-label="Menu utama">
+      <a href="panduan.html">Panduan</a>
+      <a href="pasang.html">Cara memasang</a>
+      <a href="kebutuhan.html" aria-current="page">Kebutuhan</a>
+      <a href="forum.html" data-akun hidden>Forum</a>
+      <a href="akun.html" data-akun hidden>Akun</a>
+      <a href="pesan.html">Pesan</a>
+    </nav>
+  </div>
+</header>
+
+<main id="isi">
+<div class="judul-halaman botol">
+  <div class="lebar">
+    <h1>Yang dibutuhkan untuk menjalankan Apotek</h1>
+    <p>Komputer atau HP, jaringan, printer, dan data yang perlu ada sebelum mulai. Internet tidak wajib untuk bekerja.</p>
+  </div>
+</div>
+
+<div class="lebar muatan renggang">
+  <section class="lembar sedang" aria-labelledby="periksa">
+    <h3 id="periksa">Perangkat yang sedang Anda pakai</h3>
+    <div class="garis"></div>
+    <div id="hasil-periksa" role="status"><p class="muat">Memeriksa perangkat ini</p></div>
+    <p class="kecil redup sela">Pemeriksaan ini berjalan di peramban Anda. Tidak ada yang dikirim ke mana pun.</p>
+    <noscript><p>Pemeriksaan otomatis butuh JavaScript. Cocokkan sendiri perangkat Anda dengan tabel di bawah.</p></noscript>
+  </section>
+
+  <section class="sedang" aria-labelledby="sistem">
+    <h2 id="sistem">Komputer dan HP</h2>
+    <div class="garis"></div>
+    <table class="tabel susun">
+      <thead><tr><th scope="col">Perangkat</th><th scope="col">Yang dibutuhkan</th><th scope="col">Berkasnya</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Komputer Windows</th><td data-kolom="Yang dibutuhkan">Windows 10 atau 11, 64-bit. Microsoft Edge WebView2 biasanya sudah ada. Bila belum, aplikasi menawarkan memasangnya.</td><td data-kolom="Berkasnya">Apotek.exe, sekitar 40 MB. Tinggal dibuka, tidak perlu dipasang.</td></tr>
+        <tr><th scope="row">Mac</th><td data-kolom="Yang dibutuhkan">macOS 13 ke atas, dengan prosesor Apple Silicon atau Intel.</td><td data-kolom="Berkasnya">Apotek-Mac.zip, sekitar 28 MB.</td></tr>
+        <tr><th scope="row">iPhone dan iPad</th><td data-kolom="Yang dibutuhkan">iOS atau iPadOS 17 ke atas.</td><td data-kolom="Berkasnya">Belum ada di App Store. Dipasang lewat undangan.</td></tr>
+      </tbody>
+    </table>
+    <p class="sela"><strong>Belum didukung:</strong> HP dan tablet Android, Linux, Windows 32-bit, dan Windows 8 ke bawah.</p>
+    <p class="sela">Datanya bertambah seiring transaksi. Salinan otomatis harian memakai paling banyak 1 GB, dan yang paling lama dihapus sendiri bila disknya penuh.</p>
+  </section>
+
+  <section class="sedang" aria-labelledby="jaringan">
+    <h2 id="jaringan">Jaringan</h2>
+    <div class="garis"></div>
+    <table class="tabel susun">
+      <thead><tr><th scope="col">Pemakaian</th><th scope="col">Yang dibutuhkan</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Satu perangkat</th><td>Tidak butuh jaringan sama sekali.</td></tr>
+        <tr><th scope="row">Beberapa perangkat di apotek</th><td>Wi-Fi atau kabel LAN yang sama untuk semuanya, bukan Wi-Fi tamu. Saat ditanya, izinkan Apotek di firewall komputer server. Internet tidak dibutuhkan.</td></tr>
+        <tr><th scope="row">Perangkat di luar apotek</th><td>Internet di komputer server dan di perangkat yang di luar. Sambungannya melewati jaringan Cloudflare dalam keadaan terkunci. Alamat gratisnya bisa berganti dan tidak dijamin selalu hidup. Untuk alamat tetap, pakai akun Cloudflare dan domain sendiri.</td></tr>
+        <tr><th scope="row">Kirim nota lewat WhatsApp</th><td>Internet di perangkat yang mengirim.</td></tr>
+      </tbody>
+    </table>
+    <p class="sela">Selama sambungannya putus, setiap perangkat tetap bisa dipakai. Datanya disimpan dulu, lalu dikirim begitu tersambung lagi.</p>
+  </section>
+
+  <section class="sedang" aria-labelledby="cetak">
+    <h2 id="cetak">Printer dan pemindai</h2>
+    <div class="garis"></div>
+    <p>Semuanya boleh tidak ada. Tanpa printer struk, nota dibuka sebagai PDF atau dikirim lewat WhatsApp.</p>
+    <table class="tabel susun sela">
+      <thead><tr><th scope="col">Alat</th><th scope="col">Yang bisa dipakai</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Printer struk</th><td>Printer thermal 58 atau 80 mm dengan perintah ESC/POS. Di komputer: USB atau Bluetooth yang sudah dipasang di Windows atau Mac, atau LAN dan Wi-Fi lewat port 9100. Di iPhone dan iPad: Bluetooth LE atau Wi-Fi. Printer USB dan Bluetooth lama tidak bisa dipakai dari iPhone.</td></tr>
+        <tr><th scope="row">Etiket dan label</th><td>Salah satu dari tiga: printer struk yang sama, printer label gulungan berbahasa TSPL atau ZPL, atau kertas stiker A4 isi 24 berukuran 70 x 37 mm di printer biasa.</td></tr>
+        <tr><th scope="row">Surat dan laporan</th><td>Dibuka sebagai PDF ukuran A4, lalu dicetak di printer apa saja.</td></tr>
+        <tr><th scope="row">Pemindai barcode</th><td>Pemindai USB atau Bluetooth yang bekerja seperti papan ketik dan mengirim Enter sesudah setiap kode. Untuk membaca nomor batch dan tanggal kedaluwarsa dari kode 2D di kemasan, butuh pemindai 2D.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sedang" aria-labelledby="data">
+    <h2 id="data">Data dan izin apotek</h2>
+    <div class="garis"></div>
+    <ul class="butir">
+      <li>Nama, alamat, telepon, dan nomor SIA apotek.</li>
+      <li>Nama lengkap dan nomor SIPA apoteker penanggung jawab. Kajian resep dan rekam medis baru terbuka sesudah nomor ini diisi.</li>
+      <li>Daftar obat, paling sedikit nama dan harga jualnya. Templat impornya tersedia di aplikasi.</li>
+      <li>Nama dan peran orang yang akan memakai aplikasinya.</li>
+    </ul>
+  </section>
+
+  <section class="sedang" aria-labelledby="aman">
+    <h2 id="aman">Yang perlu Anda jaga sendiri</h2>
+    <div class="awas sela">
+      <ul class="butir">
+        <li><strong>Kunci disk komputernya.</strong> Nyalakan BitLocker di Windows atau FileVault di Mac, dan beri kata sandi pada akun komputernya.</li>
+        <li><strong>Simpan cadangan di luar komputer.</strong> Flashdisk atau penyimpanan awan. Kata sandi cadangan yang hilang tidak bisa dipulihkan siapa pun.</li>
+        <li><strong>Biarkan komputer server menyala selama apotek buka.</strong> Server melayani selama aplikasinya terbuka.</li>
+      </ul>
+    </div>
+    <div class="jajar sela">
+      <a class="tombol utama" href="pasang.html">Susun cara memasangnya</a>
+      <a class="tombol" href="panduan.html">Baca panduannya</a>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="kaki botol">
+  <div class="lebar">
+    <p>WhatsApp <a href="https://wa.me/62881082311118">0881 0823 11118</a><br>Email <a href="mailto:mosys.id@gmail.com">mosys.id@gmail.com</a></p>
+    <ul>
+      <li><a href="panduan.html">Panduan</a></li>
+      <li><a href="pasang.html">Cara memasang</a></li>
+      <li><a href="kebutuhan.html">Kebutuhan</a></li>
+      <li><a href="pesan.html">Pesan</a></li>
+      <li><a href="privasi.html">Privasi</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

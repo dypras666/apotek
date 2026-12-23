@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesan | Apotek</title>
+<meta name="description" content="Pesan aplikasi Apotek untuk Windows, Mac, iPhone, dan iPad. Tulis jumlah komputernya, harganya kami kirim lewat WhatsApp.">
+<link rel="canonical" href="https://dypras666.github.io/apotek/pesan.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Pesan">
+<meta property="og:description" content="Pesan aplikasi Apotek untuk Windows, Mac, iPhone, dan iPad. Tulis jumlah komputernya, harganya kami kirim lewat WhatsApp.">
+<meta property="og:url" content="https://dypras666.github.io/apotek/pesan.html">
+<meta property="og:image" content="https://dypras666.github.io/apotek/gambar/bagikan.png">
+<meta name="theme-color" content="#0E4A3F">
+<link rel="icon" href="gambar/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="gaya.css">
+<script type="module" src="js/situs.js"></script>
+<script type="module" src="js/pesan.js"></script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas botol">
+  <div class="lebar">
+    <a class="merek" href="./">Apotek</a>
+    <button class="tombol-menu" type="button" popovertarget="menu">Menu</button>
+    <nav class="menu" id="menu" popover aria-label="Menu utama">
+      <a href="panduan.html">Panduan</a>
+      <a href="pasang.html">Cara memasang</a>
+      <a href="kebutuhan.html">Kebutuhan</a>
+      <a href="forum.html" data-akun hidden>Forum</a>
+      <a href="akun.html" data-akun hidden>Akun</a>
+      <a href="pesan.html" aria-current="page">Pesan</a>
+    </nav>
+  </div>
+</header>
+
+<main id="isi">
+<div class="judul-halaman botol">
+  <div class="lebar">
+    <h1>Pesan Apotek</h1>
+    <p>Tulis berapa komputer yang dipakai apotek Anda. Kami balas dengan harganya, lalu Anda yang memutuskan.</p>
+  </div>
+</div>
+
+<div class="lebar muatan">
+  <div class="dua-kolom">
+    <section class="lembar" aria-labelledby="judul-pesan">
+      <h2 id="judul-pesan" class="judul-kotak">Isi pesanan</h2>
+      <div class="garis"></div>
+      <div id="masuk-pesan"></div>
+      <form id="pesan" class="formulir" novalidate>
+        <div class="isian"><label for="p-apotek">Nama apotek</label><input id="p-apotek" name="apotek" autocomplete="organization" maxlength="60" aria-describedby="s-apotek"><p class="salah" id="s-apotek" hidden></p></div>
+        <div class="isian"><label for="p-nama">Nama Anda</label><input id="p-nama" name="nama" autocomplete="name" maxlength="40" aria-describedby="s-nama"><p class="salah" id="s-nama" hidden></p></div>
+        <div class="isian"><label for="p-wa">Nomor WhatsApp</label><input id="p-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="b-wa s-wa"><p class="bantu" id="b-wa">Harga dan kabar pesanan kami kirim ke nomor ini.</p><p class="salah" id="s-wa" hidden></p></div>
+        <fieldset class="isian" aria-describedby="b-jumlah s-jumlah">
+          <legend>Jumlah komputer</legend>
+          <div class="sepasang">
+            <div class="isian"><label for="p-windows">Windows</label><input id="p-windows" name="windows" type="number" inputmode="numeric" min="0" max="50" value="1"></div>
+            <div class="isian"><label for="p-mac">Mac</label><input id="p-mac" name="mac" type="number" inputmode="numeric" min="0" max="50" value="0"></div>
+          </div>
+          <p class="bantu" id="b-jumlah">Hitung setiap komputer yang membuka aplikasinya, termasuk yang menjadi server.</p>
+          <p class="salah" id="s-jumlah" hidden></p>
+        </fieldset>
+        <label class="centang"><input type="checkbox" name="ios"><span><strong>Saya juga ingin mencoba versi iPhone dan iPad</strong><small>Undangan mencobanya gratis. Kami kirim lewat WhatsApp.</small></span></label>
+        <div class="isian"><label for="p-catatan">Catatan <span class="redup">(boleh kosong)</span></label><textarea id="p-catatan" name="catatan" maxlength="500"></textarea></div>
+        <div class="tumpuk">
+          <div class="jajar"><button class="tombol utama" type="submit" id="kirim">Kirim pesanan lewat WhatsApp</button></div>
+          <p id="kabar-pesan" role="status" class="redup"></p>
+        </div>
+      </form>
+      <noscript><p class="salah">Formulir ini butuh JavaScript. Tanpa itu, kirim pesanan langsung ke WhatsApp 0881 0823 11118.</p></noscript>
+    </section>
+    <aside class="tumpuk">
+      <section class="catatan" aria-labelledby="sesudah">
+        <h3 id="sesudah">Sesudah pesanan terkirim</h3>
+        <ol class="langkah">
+          <li>Kami membalas dengan harga untuk jumlah komputer Anda.</li>
+          <li>Anda memutuskan. Sebelum membayar, tidak ada yang mengikat.</li>
+          <li id="langkah-akhir">Sesudah pembayaran masuk, kami kirim pemasangnya untuk Windows atau Mac.</li>
+        </ol>
+      </section>
+      <section class="catatan" aria-labelledby="belum-yakin">
+        <h3 id="belum-yakin">Belum yakin jumlahnya?</h3>
+        <p>Jawab beberapa pertanyaan di <a href="pasang.html">Cara memasang</a>, lalu kirim jawabannya. Kami bantu menghitung perangkatnya.</p>
+        <p><a href="index.html#batas">Baca dulu yang belum bisa dilakukan aplikasi ini.</a></p>
+      </section>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="kaki botol">
+  <div class="lebar">
+    <p>WhatsApp <a href="https://wa.me/62881082311118">0881 0823 11118</a><br>Email <a href="mailto:mosys.id@gmail.com">mosys.id@gmail.com</a></p>
+    <ul>
+      <li><a href="panduan.html">Panduan</a></li>
+      <li><a href="pasang.html">Cara memasang</a></li>
+      <li><a href="kebutuhan.html">Kebutuhan</a></li>
+      <li><a href="pesan.html">Pesan</a></li>
+      <li><a href="privasi.html">Privasi</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

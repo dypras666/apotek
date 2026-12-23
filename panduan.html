@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan dari memasang sampai laporan | Apotek</title>
+<meta name="description" content="Panduan lengkap aplikasi Apotek: memasang, mengisi daftar obat, kasir, resep, ruang dokter, stok opname, pembelian, laporan, dan cadangan.">
+<link rel="canonical" href="https://dypras666.github.io/apotek/panduan.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Panduan dari memasang sampai laporan">
+<meta property="og:description" content="Panduan lengkap aplikasi Apotek: memasang, mengisi daftar obat, kasir, resep, ruang dokter, stok opname, pembelian, laporan, dan cadangan.">
+<meta property="og:url" content="https://dypras666.github.io/apotek/panduan.html">
+<meta property="og:image" content="https://dypras666.github.io/apotek/gambar/bagikan.png">
+<meta name="theme-color" content="#0E4A3F">
+<link rel="icon" href="gambar/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="gaya.css">
+<script type="module" src="js/situs.js"></script>
+<script type="module" src="js/panduan.js"></script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas botol">
+  <div class="lebar">
+    <a class="merek" href="./">Apotek</a>
+    <button class="tombol-menu" type="button" popovertarget="menu">Menu</button>
+    <nav class="menu" id="menu" popover aria-label="Menu utama">
+      <a href="panduan.html" aria-current="page">Panduan</a>
+      <a href="pasang.html">Cara memasang</a>
+      <a href="kebutuhan.html">Kebutuhan</a>
+      <a href="forum.html" data-akun hidden>Forum</a>
+      <a href="akun.html" data-akun hidden>Akun</a>
+      <a href="pesan.html">Pesan</a>
+    </nav>
+  </div>
+</header>
+
+<main id="isi">
+<div class="judul-halaman botol">
+  <div class="lebar">
+    <h1>Panduan dari memasang sampai laporan</h1>
+    <p>Urutannya mengikuti pekerjaan di apotek: menyiapkan, mengisi data, berjualan, lalu menutup hari. Nama tombol ditulis persis seperti di aplikasinya.</p>
+  </div>
+</div>
+
+<div class="lebar panduan">
+  <details class="daftar-isi" id="daftar-isi" open>
+    <summary>Daftar isi</summary>
+    <nav aria-label="Daftar isi panduan">
+      <ol>
+        <li><a href="#siapkan">Yang disiapkan</a></li>
+        <li><a href="#memasang">Memasang aplikasinya</a></li>
+        <li><a href="#apotek-baru">Membuat apotek</a></li>
+        <li><a href="#obat">Mengisi daftar obat</a></li>
+        <li><a href="#pengguna">Menambah orang dan hak aksesnya</a></li>
+        <li><a href="#printer">Printer, etiket, dan pemindai</a></li>
+        <li><a href="#perangkat">Memasang perangkat lain</a></li>
+        <li><a href="#kasir">Kasir sehari-hari</a></li>
+        <li><a href="#resep">Resep</a></li>
+        <li><a href="#dokter">Ruang dokter</a></li>
+        <li><a href="#stok">Rak, suhu, kedaluwarsa, dan opname</a></li>
+        <li><a href="#pembelian">Pembelian</a></li>
+        <li><a href="#laporan">Tutup shift dan laporan</a></li>
+        <li><a href="#cadangan">Cadangan dan pindah komputer</a></li>
+        <li><a href="#memperbarui">Memperbarui aplikasi</a></li>
+        <li><a href="#masalah">Bila ada masalah</a></li>
+      </ol>
+    </nav>
+  </details>
+
+  <div class="isi">
+    <section class="bab" id="siapkan">
+      <h2>Yang disiapkan</h2>
+      <div class="garis"></div>
+      <p>Kumpulkan dulu lima hal ini, supaya pemasangannya selesai dalam sekali duduk.</p>
+      <ul>
+        <li><b>Komputer atau HP-nya.</b> Windows 10 atau 11, macOS 13 ke atas, atau iPhone dan iPad dengan iOS 17 ke atas. Rinciannya ada di <a href="kebutuhan.html">halaman kebutuhan</a>.</li>
+        <li><b>Data apotek.</b> Nama, alamat, telepon, dan nomor SIA, yang nanti tercetak di nota, etiket, dan surat pesanan.</li>
+        <li><b>Apoteker penanggung jawab.</b> Nama lengkap dengan gelar dan nomor SIPA. Kajian resep dan rekam medis baru terbuka sesudah nomor SIPA diisi.</li>
+        <li><b>Daftar obat.</b> Paling sedikit nama dan harga jualnya. Lebih baik lagi bila ada stok, nomor batch, dan tanggal kedaluwarsanya.</li>
+        <li><b>Nama orang yang akan memakai,</b> beserta perannya: pemilik, apoteker, dokter, asisten apoteker, gudang, atau kasir.</li>
+      </ul>
+      <p>Belum tahu komputer mana yang sebaiknya menyimpan data utama? Jawab beberapa pertanyaan di <a href="pasang.html">Cara memasang</a>, lalu Anda mendapat daftar langkah untuk apotek Anda sendiri.</p>
+    </section>
+
+    <section class="bab" id="memasang">
+      <h2>Memasang aplikasinya</h2>
+      <div class="garis"></div>
+      <p>Berkas aplikasinya Anda terima sesudah memesan. Tidak ada yang perlu dipasang selain berkas itu.</p>
+      <h3>Windows</h3>
+      <ol>
+        <li>Simpan <b>Apotek.exe</b> di folder yang tetap, misalnya Documents, lalu buat pintasannya di desktop.</li>
+        <li>Buka berkasnya. Windows akan menulis "Windows protected your PC", karena aplikasinya belum memakai sertifikat berbayar. Tekan <b>More info</b>, lalu <b>Run anyway</b>.</li>
+        <li>Bila komputernya belum punya Microsoft Edge WebView2, aplikasi menawarkan memasangnya. Di Windows 11 biasanya sudah ada.</li>
+      </ol>
+      <h3>Mac</h3>
+      <ol>
+        <li>Buka <b>Apotek-Mac.zip</b>, lalu pindahkan <b>Apotek.app</b> ke folder Applications.</li>
+        <li>Buka aplikasinya sekali sampai ditolak macOS.</li>
+        <li>Buka System Settings, pilih Privacy &amp; Security, lalu tekan <b>Open Anyway</b>.</li>
+      </ol>
+      <h3>iPhone dan iPad</h3>
+      <p>Versi ini belum ada di App Store. Minta undangan mencobanya lewat WhatsApp, lalu ikuti petunjuk di undangan itu.</p>
+      <h3>Tempat datanya disimpan</h3>
+      <table class="tabel">
+        <tbody>
+          <tr><th scope="row">Windows</th><td><code>%LocalAppData%\Apotek</code></td></tr>
+          <tr><th scope="row">Mac</th><td><code>~/Library/Application Support/Apotek Desktop</code></td></tr>
+        </tbody>
+      </table>
+      <p>Folder itu terpisah dari berkas aplikasinya. Karena itu, mengganti aplikasi dengan versi baru tidak menyentuh data.</p>
+      <div class="catatan">
+        <p><b>Nyalakan BitLocker di Windows atau FileVault di Mac.</b> Data di komputer tidak dikunci tersendiri oleh aplikasi, jadi tanpa keduanya isinya terbaca bila komputernya hilang. Beri juga kata sandi pada akun komputernya.</p>
+      </div>
+    </section>
+
+    <section class="bab" id="apotek-baru">
+      <h2>Membuat apotek</h2>
+      <div class="garis"></div>
+      <p>Saat pertama dibuka, aplikasi bertanya komputer ini mau dipakai untuk apa.</p>
+      <figure class="foto sempit"><img src="gambar/awal.webp" width="576" height="510" alt="Layar pertama dengan empat pilihan: Apotek baru, Sambungkan ke server, Coba dengan data contoh, dan Pulihkan cadangan."></figure>
+      <h3>Latihan dulu dengan data contoh</h3>
+      <p>Pilih <b>Coba dengan data contoh</b>. Isinya apotek buatan dengan obat, resep, dan antrean dokter, terpisah dari data Anda. PIN tiap orang ditampilkan di layar masuknya. Sesudah selesai, tekan <b>Selesai mencoba</b>.</p>
+      <h3>Apotek sungguhan</h3>
+      <ol>
+        <li>Pilih <b>Apotek baru</b>.</li>
+        <li>Isi <b>Nama apotek</b>, <b>Alamat</b>, dan <b>Telepon</b>. <b>Nomor SIA</b> boleh menyusul.</li>
+        <li>Isi <b>Nama Anda</b> dan <b>PIN baru</b> enam angka. Hindari angka kembar atau berurutan. Nyalakan <b>Saya apoteker di apotek ini</b> bila Anda sendiri apotekernya.</li>
+        <li>Pilih <b>Pola shift</b>: tiga shift, dua shift, atau tanpa pergantian shift. Nama dan jamnya bisa diubah kapan saja.</li>
+        <li>Tekan <b>Buat apotek</b>.</li>
+      </ol>
+      <figure class="foto sempit"><img src="gambar/apotek-baru.webp" width="576" height="712" loading="lazy" alt="Lembar Apotek baru dengan isian nama apotek, alamat, telepon, nomor SIA, dan akun pemilik."></figure>
+      <p>Sesudah itu layar Ringkasan menampilkan dua pekerjaan pertama: <b>Isi daftar obat</b> dan <b>Isi apoteker penanggung jawab</b>. Yang kedua ada di Pengaturan, bagian <b>Apotek dan penanggung jawab</b>.</p>
+    </section>
+
+    <section class="bab" id="obat">
+      <h2>Mengisi daftar obat</h2>
+      <div class="garis"></div>
+      <p>Ada dua cara. Untuk ratusan obat, impor dari Excel jauh lebih cepat.</p>
+      <h3>Impor dari Excel</h3>
+      <ol>
+        <li>Buka <b>Obat dan stok</b>, tekan tombol titik tiga, lalu pilih <b>Impor dari Excel (CSV)</b>.</li>
+        <li>Tekan <b>Simpan templat</b>. Templatnya berisi judul kolom dan satu baris contoh.</li>
+        <li>Isi templat itu di Excel atau Google Spreadsheet, lalu simpan sebagai CSV.</li>
+        <li>Tekan <b>Pilih berkas CSV</b>. Setiap baris dicoba dulu tanpa disimpan, dan semua yang salah disebut sekaligus beserta nomor barisnya.</li>
+        <li>Tekan <b>Impor</b>. Obat yang namanya sudah ada dilewati, jadi berkas yang sama aman diimpor lagi sesudah dibetulkan.</li>
+      </ol>
+      <figure class="foto sempit"><img src="gambar/impor.webp" width="576" height="420" loading="lazy" alt="Lembar Impor daftar obat dengan tombol Pilih berkas CSV, Simpan templat, dan daftar kolom yang dibaca."></figure>
+      <table class="tabel susun">
+        <thead><tr><th scope="col">Kolom</th><th scope="col">Isinya</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">nama, harga umum</th><td>Dua kolom ini wajib. Harga boleh ditulis 12500, 12.500, atau Rp 12.500.</td></tr>
+          <tr><th scope="row">golongan</th><td>Obat bebas, Obat bebas terbatas, Obat keras, Psikotropika, Narkotika, Obat tradisional, Suplemen, Kosmetik, Alat kesehatan, atau Barang lain. Yang kosong dianggap obat bebas, jadi jangan lewatkan kolom ini untuk obat keras.</td></tr>
+          <tr><th scope="row">zat aktif</th><td>Dipakai untuk memeriksa alergi, interaksi, dan obat dobel. Pisahkan dengan koma bila lebih dari satu.</td></tr>
+          <tr><th scope="row">satuan terkecil, satuan jual, isi</th><td>Misalnya satuan terkecil Tablet, satuan jual Strip, isi 10. Kolom "satuan jual 2", "isi 2", dan "harga umum 2" untuk satuan kedua, misalnya eceran per tablet.</td></tr>
+          <tr><th scope="row">harga resep, harga langganan, harga grosir</th><td>Boleh kosong. Yang kosong memakai harga umum.</td></tr>
+          <tr><th scope="row">stok minimal, rak, barcode</th><td>Stok minimal dihitung dalam satuan terkecil. Obat di bawah batas ini muncul di daftar Perlu dipesan.</td></tr>
+          <tr><th scope="row">stok awal, nomor batch, kedaluwarsa, harga beli</th><td>Stok awal dan harga beli dihitung per satuan terkecil. Bila stok awal diisi, nomor batch wajib. Tanggal boleh ditulis 30/06/2027, 06/2027, Jun-27, atau 2027-06-30.</td></tr>
+        </tbody>
+      </table>
+      <h3>Satu per satu</h3>
+      <p>Di <b>Obat dan stok</b>, tekan <b>Tambah obat</b>. Lembarnya punya lima bagian: Identitas, Penyimpanan, Lain-lain, Satuan dan harga, dan Stok yang sudah ada di rak. Sesudah terisi, tekan <b>Simpan obat</b>.</p>
+      <figure class="foto"><picture><source media="(max-width: 40rem)" srcset="gambar/tambah-obat-hp.webp" width="484" height="612"><img src="gambar/tambah-obat.webp" width="960" height="712" loading="lazy" alt="Lembar Obat baru: nama obat, golongan, zat aktif, pengawasan, bentuk, kekuatan, rak utama, dan stok minimal."></picture></figure>
+      <p>Tandai obat yang nama atau kemasannya mirip obat lain lewat <b>Mirip obat lain (LASA)</b>. Tandanya ikut muncul di daftar, di label rak, dan di kasir.</p>
+    </section>
+
+    <section class="bab" id="pengguna">
+      <h2>Menambah orang dan hak aksesnya</h2>
+      <div class="garis"></div>
+      <ol>
+        <li>Buka <b>Pengguna</b>, lalu tekan <b>Tambah pengguna</b>.</li>
+        <li>Isi <b>Nama</b>, pilih <b>Peran</b>, lalu buat <b>PIN</b> enam angka untuk orang itu.</li>
+        <li>Tekan <b>Tambah pengguna</b>.</li>
+      </ol>
+      <figure class="foto sempit"><img src="gambar/tambah-pengguna.webp" width="576" height="712" loading="lazy" alt="Lembar Tambah pengguna dengan pilihan peran Pemilik, Apoteker, Dokter, Asisten apoteker, Gudang, dan Kasir."></figure>
+      <p>Tab <b>Hak akses</b> mengatur apa saja yang boleh dilakukan tiap peran, dan perubahannya langsung berlaku untuk semua orang dengan peran itu. Tiga hak yang paling perlu Anda putuskan sendiri:</p>
+      <ul>
+        <li><b>Menyerahkan obat keras tanpa resep.</b> Tanpa hak ini, obat keras hanya bisa keluar lewat resep.</li>
+        <li><b>Melihat rekam medis</b> dan <b>Menulis rekam medis.</b> Rekam medis rahasia, jadi berikan hanya kepada tenaga kesehatan dan tenaga kefarmasian.</li>
+        <li><b>Membatalkan transaksi</b> dan <b>Memberi diskon di atas batas.</b> Orang tanpa hak ini harus meminta PIN atasannya.</li>
+      </ul>
+      <p>Bila seseorang lupa PIN-nya, pemilik membuka <b>Pengguna</b>, memilih orangnya, lalu menekan <b>Ganti PIN</b>.</p>
+    </section>
+
+    <section class="bab" id="printer">
+      <h2>Printer, etiket, dan pemindai</h2>
+      <div class="garis"></div>
+      <h3>Printer nota</h3>
+      <p>Buka Pengaturan, lalu <b>Printer nota</b>.</p>
+      <ul>
+        <li><b>Printer di komputer ini</b> untuk printer USB atau Bluetooth yang sudah dipasang di Windows atau Mac.</li>
+        <li><b>Printer LAN atau Wi-Fi</b> untuk printer struk di jaringan. Aplikasi mengirim ke port 9100.</li>
+      </ul>
+      <p>Pilih lebar kertas 58 atau 80 mm, lalu tekan <b>Cetak lembar uji</b>. Deretan angka di lembar itu harus pas satu baris dari tepi ke tepi. Bila turun ke baris kedua, nyalakan <b>Atur sendiri huruf per baris</b> lalu kurangi angkanya. Matikan <b>Potong kertas otomatis</b> bila printernya tidak punya pisau pemotong.</p>
+      <p>Tanpa printer struk, nota dibuka sebagai PDF dan bisa dicetak dari sana. Surat dan laporan selalu dibuka sebagai PDF ukuran A4.</p>
+      <figure class="foto sempit"><img src="gambar/printer.webp" width="578" height="760" loading="lazy" alt="Pengaturan printer nota: sambungan, lebar kertas 58 atau 80 mm, ukuran huruf, dan potong kertas otomatis."></figure>
+      <h3>Etiket obat, label harga, dan label rak</h3>
+      <p>Di Pengaturan, <b>Printer label</b>, pilih salah satu tempat mencetaknya:</p>
+      <ul>
+        <li><b>Printer struk.</b> Label dicetak di kertas struk 58 mm lalu dipotong, jadi tidak perlu membeli printer label.</li>
+        <li><b>Printer label</b> gulungan, dengan bahasa TSPL (Xprinter, TSC, HPRT) atau ZPL (Zebra).</li>
+        <li><b>Kertas stiker A4</b> isi 24, ukuran 70 x 37 mm. Saat mencetak PDF-nya, pilih ukuran sebenarnya dan jangan disesuaikan ke halaman.</li>
+      </ul>
+      <h3>Pemindai barcode</h3>
+      <p>Pemindai USB atau Bluetooth yang bekerja seperti papan ketik langsung bisa dipakai, tanpa disetel di aplikasi. Alatnya harus mengirim Enter sesudah setiap kode. Untuk membaca nomor batch dan tanggal kedaluwarsa dari kode 2D di kemasan, pakai pemindai 2D.</p>
+    </section>
+
+    <section class="bab" id="perangkat">
+      <h2>Memasang perangkat lain</h2>
+      <div class="garis"></div>
+      <p>Satu komputer menyimpan data utama dan menjadi server. Komputer kasir, ruang dokter, dan HP karyawan tersambung ke sana lewat Wi-Fi yang sama, dan masing-masing menyimpan salinannya sendiri.</p>
+      <h3>Di komputer server</h3>
+      <ol>
+        <li>Buka <b>Perangkat</b>, lalu tekan <b>Jadikan server</b>.</li>
+        <li>Bila Windows atau Mac bertanya, izinkan Apotek memakai jaringan ini. Tanpa izin itu, perangkat lain tidak bisa menemukan servernya.</li>
+        <li>Tekan <b>Pasang perangkat</b>, lalu pilih tugasnya: <b>Kasir saja</b>, <b>Ruang dokter</b>, atau <b>Lengkap sesuai hak akses</b>.</li>
+        <li>Layar menampilkan kode QR dan kode delapan huruf. Kodenya berlaku lima menit, untuk satu perangkat.</li>
+      </ol>
+      <figure class="foto"><picture><source media="(max-width: 40rem)" srcset="gambar/server-hp.webp" width="506" height="630"><img src="gambar/server.webp" width="964" height="630" loading="lazy" alt="Layar Perangkat di komputer server: tombol Pasang perangkat, Matikan server, dan bagian Dari luar Wi-Fi."></picture></figure>
+      <h3>Di perangkat yang baru</h3>
+      <ol>
+        <li>Buka aplikasi Apotek, lalu pilih <b>Sambungkan ke server</b>.</li>
+        <li>Di HP atau tablet, pindai kode QR-nya. Di komputer, ketik kode delapan hurufnya atau tempel tautan undangannya.</li>
+        <li>Tunggu sampai datanya selesai disalin. Sesudah itu, yang bertugas tinggal memilih namanya dan mengetik PIN.</li>
+      </ol>
+      <figure class="foto sempit"><img src="gambar/kode.webp" width="576" height="676" loading="lazy" alt="Lembar Pasang perangkat dengan kode QR, kode delapan huruf, sisa waktu berlakunya, dan tombol Salin tautan undangan."></figure>
+      <h3>Dari luar Wi-Fi apotek</h3>
+      <p>Untuk kasir cabang, dokter di rumah, atau pemilik yang sedang di luar, nyalakan <b>Buka lewat internet</b> di layar Perangkat. Lalu lintasnya melewati jaringan Cloudflare dalam keadaan terkunci. Alamat gratisnya bisa berganti. Bila Anda punya akun Cloudflare dan domain sendiri, pasang alamat tetap lewat <b>Atur alamat</b>.</p>
+      <div class="catatan">
+        <p><b>Server melayani selama aplikasinya terbuka.</b> Kalau servernya laptop, biarkan layarnya terbuka. Bila aplikasi server ditutup, perangkat lain tetap bisa berjualan, dan datanya dikirim begitu server terbuka lagi.</p>
+        <p>Perangkat yang hilang atau dijual dicabut dari layar yang sama, lewat <b>Cabut perangkat ini</b>.</p>
+      </div>
+    </section>
+
+    <section class="bab" id="kasir">
+      <h2>Kasir sehari-hari</h2>
+      <div class="garis"></div>
+      <h3>Membuka shift</h3>
+      <p>Buka <b>Kasir</b>, pilih gilirannya, hitung uang kembalian di laci, isi <b>Uang di laci sekarang</b>, lalu tekan <b>Buka shift</b>. Tanpa shift yang terbuka, penjualan tidak bisa dicatat.</p>
+      <h3>Menjual</h3>
+      <ol>
+        <li>Tekan <kbd>F2</kbd> lalu ketik beberapa huruf nama obat atau zat aktifnya, atau pindai barcodenya.</li>
+        <li>Tekan <kbd>Enter</kbd> untuk menambahkannya ke keranjang. Jumlahnya diubah dengan tombol tambah dan kurang.</li>
+        <li>Tekan <b>Bayar</b> atau <kbd>Ctrl+Enter</kbd>.</li>
+        <li>Pilih cara bayarnya: Tunai, QRIS, Kartu debit, Kartu kredit, Transfer, atau Piutang. Untuk tunai, tekan <b>Uang pas</b> atau salah satu nominalnya.</li>
+        <li>Sesudah tersimpan, pilih <b>Cetak nota</b>, <b>Kirim lewat WhatsApp</b>, atau <b>Simpan PDF</b>.</li>
+      </ol>
+      <figure class="foto"><picture><source media="(max-width: 40rem)" srcset="gambar/kasir-hp.webp" width="405" height="712"><img src="gambar/kasir.webp" width="1180" height="760" loading="lazy" alt="Layar kasir dengan daftar obat di kiri dan keranjang di kanan."></picture></figure>
+      <h3>Yang sering dipakai di keranjang</h3>
+      <ul>
+        <li><b>Pilih pasien.</b> Sesudah pasien dipilih, alergi dan interaksi obatnya diperiksa otomatis.</li>
+        <li><b>Harga.</b> Pindah antara harga umum, resep, langganan, dan grosir.</li>
+        <li><b>Tekan baris obatnya</b> untuk mengubah satuan, diskon, batch, dan aturan pakai.</li>
+        <li><b>Diskon</b> untuk potongan seluruh nota. Diskon di atas batas meminta PIN atasan.</li>
+        <li><b>Tahan</b> bila pembelinya masih mengambil uang. Transaksinya pindah ke <b>Ditahan</b> dan bisa dilanjutkan nanti.</li>
+        <li><b>Tagihan</b> berisi resep yang sudah siap dan jasa dokter yang belum dibayar.</li>
+      </ul>
+      <figure class="foto sempit"><img src="gambar/bayar.webp" width="576" height="570" loading="lazy" alt="Lembar Pembayaran: total Rp 23.500, pilihan cara bayar, tombol Uang pas, dan nominal uang."></figure>
+      <h3>Yang ditolak kasir</h3>
+      <ul>
+        <li>Narkotika dan psikotropika, kecuali lewat resep.</li>
+        <li>Obat keras, bila orangnya tidak punya hak menyerahkannya tanpa resep.</li>
+        <li>Batch yang sudah lewat tanggal kedaluwarsa atau sedang dikarantina.</li>
+        <li>Obat berisi dekstrometorfan, sebelum kasir memastikan pembelinya berumur 18 tahun ke atas.</li>
+      </ul>
+      <h3>Membatalkan, retur, dan piutang</h3>
+      <p>Semuanya ada di menu <b>Penjualan</b>. Buka notanya, lalu pilih <b>Batalkan nota</b>, <b>Terima retur</b>, atau <b>Cetak ulang nota</b>. Nota hanya bisa dibatalkan selama shiftnya belum ditutup, dan alasannya wajib ditulis. Nota yang dibayar dengan cara Piutang muncul di tab <b>Piutang</b> sampai lunas lewat <b>Terima pelunasan</b>.</p>
+      <h3>Pintasan papan ketik</h3>
+      <table class="tabel">
+        <tbody>
+          <tr><th scope="row"><kbd>F2</kbd></th><td>Mencari obat</td></tr>
+          <tr><th scope="row"><kbd>Enter</kbd></th><td>Menambah obat yang dipilih ke keranjang</td></tr>
+          <tr><th scope="row"><kbd>Ctrl+Enter</kbd></th><td>Membayar, dan menyimpan lembar yang sedang diisi</td></tr>
+          <tr><th scope="row"><kbd>Ctrl+L</kbd></th><td>Mengunci layar</td></tr>
+          <tr><th scope="row"><kbd>Ctrl+1</kbd> sampai <kbd>Ctrl+9</kbd></th><td>Pindah layar menurut urutan menunya</td></tr>
+        </tbody>
+      </table>
+      <p class="kecil redup">Di Mac, Ctrl diganti Command.</p>
+    </section>
+
+    <section class="bab" id="resep">
+      <h2>Resep</h2>
+      <div class="garis"></div>
+      <p>Setiap resep melewati empat keadaan: perlu dikaji, sedang disiapkan, siap dibayar, lalu diserahkan. Layarnya selalu menampilkan satu langkah berikutnya.</p>
+      <ol>
+        <li><b>Catat resep.</b> Pilih pasien dan dokternya, lalu masukkan obat, jumlah, dan aturan pakainya. Resep dari ruang dokter masuk sendiri.</li>
+        <li><b>Kaji.</b> Apoteker membuka resepnya dan memeriksa daftar di <b>Pengkajian resep</b>. Bila semuanya sesuai, tekan <b>Setujui resep</b>. Bila belum, tekan <b>Ada yang belum sesuai</b>, tandai yang sudah diperiksa, lalu <b>Simpan, lanjutkan nanti</b>.</li>
+        <li><b>Siapkan.</b> Cetak etiketnya lewat <b>Cetak etiket</b>, tempel di tiap obat, lalu tekan <b>Obat sudah siap</b>.</li>
+        <li><b>Bayar.</b> Tekan <b>Bawa ke kasir</b>, atau buka <b>Tagihan</b> di layar kasir. Sesudah dibayar, resepnya pindah ke tab <b>Diserahkan</b>.</li>
+      </ol>
+      <figure class="foto sempit"><img src="gambar/resep-kaji.webp" width="578" height="490" loading="lazy" alt="Pengkajian resep dengan peringatan hitam Pasien alergi Amoxicillin dan kolom keputusan apoteker."></figure>
+      <h3>Peringatan yang harus diputuskan</h3>
+      <p>Bila resepnya memuat obat yang pasiennya alergi, dua obat yang berinteraksi, atau zat aktif yang sama dua kali, peringatannya muncul dalam kotak hitam. Resep tidak bisa disetujui sebelum apoteker mengisi <b>Keputusan Anda atas peringatan di atas</b>, dan keputusan itu ikut tercatat di log.</p>
+      <p>Untuk narkotika dan psikotropika, apoteker juga harus menyatakan <b>Lembar asli bertanda tangan dokter sudah diterima</b>.</p>
+      <h3>Dokumen lain</h3>
+      <p>Dari resep yang sama Anda bisa menekan <b>Cetak salinan resep</b>, <b>Catat konseling</b>, dan melayani pengulangannya bila dokter menulis iter.</p>
+    </section>
+
+    <section class="bab" id="dokter">
+      <h2>Ruang dokter</h2>
+      <div class="garis"></div>
+      <ol>
+        <li>Petugas depan membuka <b>Dokter</b>, menekan <b>Daftarkan pasien</b>, lalu memberikan nomor antreannya. Karcisnya bisa dicetak.</li>
+        <li>Dokter menekan <b>Panggil dan mulai periksa</b>. Alergi pasien langsung tampil di atas catatannya.</li>
+        <li>Dokter mengisi <b>Keluhan dan riwayat</b>, pengukuran, <b>Hasil pemeriksaan</b>, diagnosis, dan pengobatannya. Resepnya ditulis di layar yang sama.</li>
+        <li>Dokter menekan <b>Selesai diperiksa</b>. Resepnya masuk ke menu Resep di apotek, dan jasa dokternya masuk ke <b>Tagihan</b> di kasir.</li>
+      </ol>
+      <figure class="foto"><picture><source media="(max-width: 40rem)" srcset="gambar/dokter-hp.webp" width="572" height="712"><img src="gambar/dokter.webp" width="964" height="712" loading="lazy" alt="Layar ruang dokter: antrean, peringatan alergi, keluhan, dan pengukuran pasien."></picture></figure>
+      <p><b>Surat sakit</b> dan <b>Surat rujukan</b> dicetak dari kunjungan yang sama. Catatan pemeriksaan bisa diperbaiki dalam 2x24 jam. Sesudah itu perbaikannya butuh hak koreksi, dan isi lamanya tetap tersimpan.</p>
+      <div class="awas">
+        <p><b>Rekam medis di aplikasi ini belum tersambung ke Kementerian Kesehatan,</b> padahal <a href="https://www.peraturan.go.id/files/bn829-2022.pdf">Permenkes Nomor 24 Tahun 2022</a> mewajibkannya. Selama belum tersambung, catatannya hanya tersimpan di perangkat apotek dan belum bisa dijadikan rekam medis resmi.</p>
+      </div>
+    </section>
+
+    <section class="bab" id="stok">
+      <h2>Rak, suhu, kedaluwarsa, dan opname</h2>
+      <div class="garis"></div>
+      <p>Keempatnya ada di menu <b>Obat dan stok</b>, masing-masing di tabnya sendiri.</p>
+      <h3>Rak dan suhu</h3>
+      <p>Di tab <b>Rak</b>, tekan <b>Tambah rak</b> untuk etalase, kulkas obat, dan lemari khusus. Lemari narkotika dan psikotropika hanya menerima golongannya, dan obat yang salah tempat muncul di Ringkasan.</p>
+      <p>Suhu dicatat paling sedikit dua kali sehari lewat tombol <b>Catat suhu</b>. Bila angkanya di luar batas, misalnya kulkas di luar 2 sampai 8 °C, tindakan yang diambil wajib ditulis. Catatannya bisa dicetak.</p>
+      <figure class="foto"><picture><source media="(max-width: 40rem)" srcset="gambar/suhu-hp.webp" width="392" height="512"><img src="gambar/suhu.webp" width="964" height="512" loading="lazy" alt="Tab Rak: tombol Catat suhu sore ini, daftar lemari dan ruang simpan beserta suhu terakhirnya."></picture></figure>
+      <h3>Kedaluwarsa</h3>
+      <p>Tab <b>Kedaluwarsa</b> mengurutkan batch dari yang paling dekat tanggalnya. Dari sana Anda bisa menekan <b>Cetak penanda</b> untuk ditempel di kemasannya, atau <b>Retur ke PBF</b>. Batas peringatannya 180 hari dan bisa diubah di Pengaturan, <b>Metode stok</b>.</p>
+      <figure class="foto sempit"><img src="gambar/kedaluwarsa.webp" width="386" height="672" loading="lazy" alt="Tab Kedaluwarsa: batch yang kurang dari 3 bulan lagi dan yang 3 sampai 6 bulan lagi."></figure>
+      <h3>Stok opname</h3>
+      <ol>
+        <li>Di tab <b>Opname</b>, tekan <b>Mulai stok opname</b>.</li>
+        <li>Pilih yang dihitung: seluruh apotek, satu rak, atau satu golongan. Lalu tekan <b>Mulai menghitung</b>. Lembar hitungnya bisa dicetak dulu.</li>
+        <li>Ketik jumlah fisik tiap batch. Ketik 0 bila fisiknya tidak ada. <kbd>Enter</kbd> pindah ke obat berikutnya.</li>
+        <li>Tekan <b>Selesai menghitung</b>, tulis hasil investigasi untuk tiap selisih, lalu tekan <b>Simpan hasil opname</b>.</li>
+      </ol>
+      <figure class="foto sempit"><img src="gambar/opname.webp" width="578" height="712" loading="lazy" alt="Lembar hitung stok opname per rak, dengan kolom jumlah untuk tiap satuan."></figure>
+      <p>Aplikasi mengingatkan opname narkotika dan psikotropika tiap bulan, dan opname seluruh stok paling lama tiap enam bulan. Lewat <b>Buat dokumen lain</b> Anda juga bisa mencatat stok awal, penyesuaian stok, obat hilang, dan pemusnahan obat beserta saksinya.</p>
+    </section>
+
+    <section class="bab" id="pembelian">
+      <h2>Pembelian</h2>
+      <div class="garis"></div>
+      <ol>
+        <li><b>Daftarkan PBF-nya</b> di tab PBF, lewat <b>Tambah PBF</b>.</li>
+        <li><b>Pesan.</b> Tab <b>Perlu dipesan</b> berisi obat yang stoknya di bawah batas, sudah dengan usulan jumlahnya. Tekan <b>Pesan</b>. Suratnya dipecah sendiri menurut golongan obatnya.</li>
+        <li><b>Kirim suratnya.</b> Di tab <b>Pesanan</b>, tekan <b>Cetak surat</b> atau <b>Kirim lewat WhatsApp</b>.</li>
+        <li><b>Terima barangnya.</b> Tekan <b>Terima barang</b>, isi nomor dan tanggal faktur, lalu cocokkan jumlah, nomor batch, tanggal kedaluwarsa, dan harga beli tiap obat.</li>
+        <li><b>Bayar tagihannya.</b> Faktur yang belum lunas ada di tab <b>Tagihan</b>. Yang lewat jatuh tempo muncul di Ringkasan.</li>
+      </ol>
+      <figure class="foto"><picture><source media="(max-width: 40rem)" srcset="gambar/perlu-dipesan-hp.webp" width="572" height="392"><img src="gambar/perlu-dipesan.webp" width="964" height="392" loading="lazy" alt="Tab Perlu dipesan: dua obat yang menipis, jumlah usulannya, dan keterangan bahwa dibuatkan dua surat pesanan."></picture></figure>
+      <p>Tanggal kedaluwarsa cukup diketik bulan dan tahunnya, misalnya <kbd>1128</kbd> untuk akhir November 2028. Bila kemasannya punya kode 2D, pindai saja, dan nomor batch beserta tanggalnya terisi sendiri.</p>
+      <figure class="foto"><picture><source media="(max-width: 40rem)" srcset="gambar/terima-hp.webp" width="460" height="108"><img src="gambar/terima.webp" width="960" height="649" loading="lazy" alt="Lembar Terima barang dengan nomor faktur, jumlah yang datang, nomor batch, tanggal kedaluwarsa, dan harga beli."></picture></figure>
+    </section>
+
+    <section class="bab" id="laporan">
+      <h2>Tutup shift dan laporan</h2>
+      <div class="garis"></div>
+      <h3>Menutup shift</h3>
+      <ol>
+        <li>Buka <b>Shift dan kas</b>. Uang yang keluar atau masuk laci di luar penjualan dicatat lewat <b>Catat kas masuk atau keluar</b>.</li>
+        <li>Tekan <b>Tutup shift</b>, lalu hitung semua uang di laci, termasuk modal awal. <b>Hitung per lembar</b> membantu menjumlahkannya.</li>
+        <li>Tulis <b>Pesan untuk shift berikutnya</b> bila ada, lalu tekan <b>Tutup shift</b>.</li>
+      </ol>
+      <p>Aplikasi membandingkan hitungan itu dengan yang seharusnya ada. Selisih di atas batas meminta PIN atasan. Batasnya diatur di Pengaturan, <b>Kasir dan harga</b>.</p>
+      <figure class="foto sempit"><img src="gambar/tutup-shift.webp" width="576" height="576" loading="lazy" alt="Lembar Tutup shift pagi: uang di laci, tombol Hitung per lembar, dan pesan untuk shift berikutnya."></figure>
+      <h3>Laporan</h3>
+      <ul>
+        <li><b>Penjualan.</b> Penjualan bersih, laba kotor, cara bayar, penjualan per kasir, dan obat terlaris, untuk hari ini, 7 hari, bulan ini, atau tanggal pilihan.</li>
+        <li><b>Stok dan pembelian.</b> Modal di rak, barang datang, dan utang ke PBF.</li>
+        <li><b>Narkotika dan psikotropika.</b> Rekap bulanan stok awal, masuk, keluar, dan stok akhir, sebagai bahan mengisi SIPNAP. Pengirimannya tetap dilakukan apoteker.</li>
+      </ul>
+      <p>Setiap laporan punya tombol <b>Cetak laporan</b> dan <b>Simpan untuk Excel</b>.</p>
+      <figure class="foto"><picture><source media="(max-width: 40rem)" srcset="gambar/laporan-hp.webp" width="522" height="176"><img src="gambar/laporan.webp" width="964" height="692" loading="lazy" alt="Laporan penjualan 7 hari dengan data contoh dan grafik batang per hari."></picture></figure>
+      <h3>Log aktivitas</h3>
+      <p>Setiap tindakan tercatat beserta nama orang dan perangkatnya, dan catatan itu tidak bisa diubah. Tombol <b>Periksa keaslian</b> memastikan tidak ada catatan yang dihapus atau diganti.</p>
+    </section>
+
+    <section class="bab" id="cadangan">
+      <h2>Cadangan dan pindah komputer</h2>
+      <div class="garis"></div>
+      <p>Aplikasi membuat salinan otomatis setiap hari di komputer yang sama. Salinan itu ikut hilang bila komputernya rusak atau dicuri, jadi buat juga berkas cadangan dan simpan di tempat lain.</p>
+      <h3>Membuat cadangan</h3>
+      <ol>
+        <li>Buka Pengaturan, lalu <b>Cadangan data</b>.</li>
+        <li>Isi <b>Kata sandi cadangan</b>, paling sedikit 8 karakter, lalu ulangi.</li>
+        <li>Tekan <b>Buat cadangan</b>, lalu simpan berkas <b>.apotek</b>-nya di flashdisk atau penyimpanan awan.</li>
+      </ol>
+      <figure class="foto sempit"><img src="gambar/cadangan.webp" width="578" height="640" loading="lazy" alt="Pengaturan Cadangan data: kata sandi cadangan, tombol Buat cadangan, dan salinan di komputer ini."></figure>
+      <div class="awas">
+        <p><b>Catat kata sandi cadangannya di tempat yang aman.</b> Tanpa kata sandi itu berkasnya tidak bisa dibuka siapa pun, termasuk oleh pembuat aplikasi.</p>
+      </div>
+      <h3>Memulihkan atau pindah komputer</h3>
+      <ol>
+        <li>Pasang aplikasinya di komputer yang baru.</li>
+        <li>Di layar pertama, pilih <b>Pulihkan cadangan</b>. Di komputer yang sudah berisi data, tombolnya ada di Pengaturan, <b>Cadangan data</b>.</li>
+        <li>Pilih berkas .apotek-nya, isi kata sandinya, lalu tekan <b>Periksa cadangan</b>. Aplikasi menampilkan nama apotek, kegiatan terakhir, dan jumlah obat di dalamnya.</li>
+        <li>Bila sudah benar, tekan <b>Pulihkan data ini</b>, lalu masuk dengan PIN yang berlaku saat cadangan dibuat.</li>
+      </ol>
+      <p>Data yang digantikan tidak dihapus. Data itu masuk ke daftar salinan sebagai "Data sebelum dipulihkan", jadi salah pilih berkas masih bisa dibatalkan. Bila cadangannya berasal dari komputer lain, perangkat kasir dan dokter perlu dipasang ulang.</p>
+    </section>
+
+    <section class="bab" id="memperbarui">
+      <h2>Memperbarui aplikasi</h2>
+      <div class="garis"></div>
+      <ol>
+        <li>Buat cadangan dulu.</li>
+        <li>Tutup aplikasinya, lalu ganti berkas lama dengan yang baru. Datanya ada di folder lain, jadi tidak ikut terganti.</li>
+        <li>Bila apotek memakai beberapa perangkat, perbarui server lebih dulu, baru perangkat lainnya.</li>
+      </ol>
+      <p>Versi yang sedang terpasang tertulis di Pengaturan, <b>Tentang aplikasi</b>.</p>
+    </section>
+
+    <section class="bab" id="masalah">
+      <h2>Bila ada masalah</h2>
+      <div class="garis"></div>
+      <div class="tanya">
+        <details>
+          <summary>Windows atau Mac menolak membuka aplikasinya</summary>
+          <div class="jawab">
+            <p>Itu peringatan untuk aplikasi yang belum memakai sertifikat berbayar. Di Windows, tekan <b>More info</b> lalu <b>Run anyway</b>. Di Mac, buka System Settings, Privacy &amp; Security, lalu tekan <b>Open Anyway</b>.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Perangkat lain tidak menemukan server</summary>
+          <div class="jawab">
+            <ul>
+              <li>Pastikan aplikasi di komputer server sedang terbuka dan tulisannya "Server aktif".</li>
+              <li>Pastikan kedua perangkat memakai Wi-Fi yang sama, bukan Wi-Fi tamu.</li>
+              <li>Di Windows, izinkan Apotek di Windows Firewall untuk jaringan pribadi.</li>
+              <li>Di Mac dengan macOS 15 ke atas, izinkan Apotek di System Settings, Privacy &amp; Security, Local Network.</li>
+              <li>Bila Wi-Fi-nya memblokir pencarian nama, ketik alamat server yang tampil di layar Perangkat, dan beri komputer server alamat IP tetap di router.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Kode pemasangan ditolak</summary>
+          <div class="jawab">
+            <p>Kodenya berlaku lima menit dan hanya untuk satu perangkat. Di komputer server, tekan <b>Buat kode baru</b>, lalu pakai kode yang baru itu.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Nota terpotong atau hurufnya turun baris</summary>
+          <div class="jawab">
+            <p>Buka Pengaturan, <b>Printer nota</b>, lalu tekan <b>Cetak lembar uji</b>. Periksa lebar kertasnya, 58 atau 80 mm. Bila deretan angkanya masih turun ke baris kedua, nyalakan <b>Atur sendiri huruf per baris</b> dan kurangi angkanya.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Pemindai berbunyi, tetapi obatnya tidak masuk keranjang</summary>
+          <div class="jawab">
+            <ul>
+              <li>Alatnya harus mengirim Enter sesudah setiap kode. Pindai barcode pengaturan "Enter" atau "CR suffix" di buku panduan alatnya.</li>
+              <li>Bila kasir menulis "Obat belum terdaftar", barcode itu belum diisi di data obatnya. Buka obatnya, lalu isi barcodenya di bagian Satuan dan harga.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Stiker A4 tercetak meleset dari kotaknya</summary>
+          <div class="jawab">
+            <p>Saat mencetak PDF-nya, pilih ukuran sebenarnya atau 100%, dan matikan pilihan sesuaikan ke halaman. Kertasnya harus isi 24 dengan ukuran label 70 x 37 mm.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Aplikasi menulis bahwa datanya rusak</summary>
+          <div class="jawab">
+            <p>Berkas data yang rusak diperbaiki sendiri, dan layarnya menunggu sampai selesai. Sesudah itu segera buat cadangan baru, karena kerusakan seperti ini sering menandakan disk yang mulai gagal. Bila ada catatan yang tidak terbaca lagi, layar pertama menawarkan salinan otomatis dan berkas cadangan untuk dipulihkan.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Aplikasi berhenti mendadak</summary>
+          <div class="jawab">
+            <p>Buka lagi aplikasinya, masuk ke Pengaturan, <b>Tentang aplikasi</b>, lalu tekan <b>Buka folder data di komputer ini</b>. Kirim berkas <b>galat.txt</b> dari folder itu lewat WhatsApp, supaya sebabnya bisa dicari.</p>
+          </div>
+        </details>
+      </div>
+      <p>Masalahnya tidak ada di daftar ini? <a data-wa="bantuan" href="https://wa.me/62881082311118">Tanyakan lewat WhatsApp</a>.</p>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="kaki botol">
+  <div class="lebar">
+    <p>WhatsApp <a href="https://wa.me/62881082311118">0881 0823 11118</a><br>Email <a href="mailto:mosys.id@gmail.com">mosys.id@gmail.com</a></p>
+    <ul>
+      <li><a href="panduan.html">Panduan</a></li>
+      <li><a href="pasang.html">Cara memasang</a></li>
+      <li><a href="kebutuhan.html">Kebutuhan</a></li>
+      <li><a href="pesan.html">Pesan</a></li>
+      <li><a href="privasi.html">Privasi</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
