@@ -6,7 +6,13 @@ export const kontak = { wa: '62881082311118', tampil: '0881 0823 11118', email: 
  * Konfigurasi web dari Firebase Console (Project settings, Your apps). Isinya memang terbuka untuk umum; yang menjaga datanya adalah
  * aturan di Firebase/database.rules.json. Selama masih null, menu Forum dan Akun tidak tampil dan pesanan dikirim lewat WhatsApp.
  */
-export const firebase = null;
+export const firebase = {
+  apiKey: 'AIzaSyCHMag7qQYVRnHoiz3XLB9RAfWkO14ep4I',
+  authDomain: 'integral-server-327803.firebaseapp.com',
+  databaseURL: 'https://integral-server-327803-default-rtdb.asia-southeast1.firebasedatabase.app',
+  projectId: 'integral-server-327803',
+  appId: '1:204362505197:web:c2b0fc15200795700ca5e4'
+};
 
 /** Alamat server lisensi dan pembayaran, misalnya https://asia-southeast1-nama-proyek.cloudfunctions.net. Null selama Cloud Functions belum dipasang. */
 export const server = null;

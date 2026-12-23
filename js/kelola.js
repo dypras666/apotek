@@ -44,7 +44,8 @@ ikutiMasuk(wadah, 'Halaman kelola', async orang => {
     pesanan.addEventListener('focusout', () => setTimeout(() => { if (tertunda) gambarPesanan(); }, 0));
     wadah.replaceChildren(bagian('Pesanan', buat('div', { className: 'sela' }, pilih), buat('div', { className: 'sela' }, pesanan)), bagian('Lisensi', lisensi), bagian('Diblokir dari forum', diblokir), buat('div', { className: 'tumpuk' }, buat('div', { className: 'jajar' }, tombolKeluar), kabar));
     berhenti.push(pantauSemuaPesanan(daftar => { semua = daftar; gambarPesanan(); }, galat => pesanan.replaceChildren(gagal(galat.message))));
-    berhenti.push(pantauSemuaLisensi(daftar => gambarLisensi(lisensi, daftar), galat => lisensi.replaceChildren(gagal(galat.message))));
+    if (adaServer) berhenti.push(pantauSemuaLisensi(daftar => gambarLisensi(lisensi, daftar), galat => lisensi.replaceChildren(gagal(galat.message))));
+    else lisensi.replaceChildren(buat('p', { textContent: 'Kode lisensi dibuat di komputer Anda dari kode komputer pembeli, lalu dikirim lewat WhatsApp. Caranya ada di Lisensi/README.md.' }));
     berhenti.push(pantauBlokir(daftar => gambarBlokir(diblokir, daftar), galat => diblokir.replaceChildren(gagal(galat.message))));
   } catch (galat) { wadah.replaceChildren(gagal(sebab(galat), () => location.reload())); }
 });
@@ -74,11 +75,11 @@ function kartuPesanan(pesanan) {
     pesanan.bayar?.masalah && buat('p', { className: 'salah', textContent: pesanan.bayar.masalah }),
     !buka && pesanan.harga > 0 && buat('p', {}, 'Harga ', buat('strong', { textContent: rupiah(pesanan.harga) }), ` untuk ${pesanan.komputer} komputer, ${masa(pesanan.masaHari)}`),
     pesanan.status === 'lunas' && (pesanan.lisensi ? buat('p', {}, 'Kode lisensi: ', buat('strong', { className: 'pilih-semua', textContent: pesanan.lisensi }))
-      : buat('p', { className: 'salah', textContent: adaServer ? 'Kode lisensi sedang diterbitkan. Bila tidak muncul dalam satu menit, periksa log Cloud Functions.' : 'Server lisensi belum dipasang, jadi kode lisensinya belum terbit.' })),
+      : buat('p', { className: adaServer ? 'salah' : 'kecil redup', textContent: adaServer ? 'Kode lisensi sedang diterbitkan. Bila tidak muncul dalam satu menit, periksa log Cloud Functions.' : 'Minta kode komputer pembeli, buat kode lisensinya, lalu kirim lewat WhatsApp.' })),
     buka && buat('div', { className: 'formulir' }, buat('div', { className: 'sepasang' }, isian(harga, 'Harga (Rp)'), isian(komputer, 'Jumlah komputer')), isian(lama, 'Masa berlaku'), isian(catatan, 'Catatan untuk pembeli (boleh kosong)')),
     buka && buat('div', { className: 'jajar' }, kirimHarga,
       pesanan.status === 'menunggu' && buat('a', { className: 'tombol', href: `https://wa.me/${pesanan.wa}?text=${encodeURIComponent(kabari)}`, textContent: 'Kabari lewat WhatsApp' }),
-      pesanan.status === 'menunggu' && tanya('Tandai lunas', 'tombol', ['Tandai pesanan ini lunas?', 'Kode lisensi langsung diterbitkan untuk pembeli.', 'Tandai lunas'], () => ubahPesanan(nomor, { status: 'lunas' })),
+      pesanan.status === 'menunggu' && tanya('Tandai lunas', 'tombol', ['Tandai pesanan ini lunas?', adaServer ? 'Kode lisensi langsung diterbitkan untuk pembeli.' : 'Sesudah itu buat kode lisensinya dan kirim ke pembeli.', 'Tandai lunas'], () => ubahPesanan(nomor, { status: 'lunas' })),
       tanya('Batalkan', 'tautan', ['Batalkan pesanan ini?', 'Pesanan yang dibatalkan tidak bisa dibuka lagi.', 'Batalkan pesanan'], () => ubahPesanan(nomor, { status: 'batal' }))),
     kabar);
 }

@@ -12,12 +12,15 @@ const isiPesanan = pesanan => [pesanan.windows && `${pesanan.windows} Windows`, 
 
 ikutiMasuk(wadah, 'Akun', async orang => {
   for (const henti of berhenti.splice(0)) (await henti)?.();
-  if (!orang) { wadah.replaceChildren(bagian('Masuk ke akun Anda', buat('p', { textContent: 'Di sini pesanan, kode lisensi, dan daftar komputer yang memakainya.' }), buat('div', { className: 'sela' }, tombolMasuk()))); return; }
+  if (!orang) { wadah.replaceChildren(bagian('Masuk ke akun Anda', buat('p', { textContent: adaServer ? 'Di sini pesanan, kode lisensi, dan daftar komputer yang memakainya.' : 'Di sini pesanan Anda dan statusnya. Kode lisensinya kami kirim lewat WhatsApp.' }), buat('div', { className: 'sela' }, tombolMasuk()))); return; }
   try {
     const pesanan = buat('div', {}, memuat('Memuat pesanan')), lisensi = buat('div', {}, memuat('Memuat lisensi'));
     wadah.replaceChildren(await profil(orang), bagian('Pesanan', pesanan), bagian('Lisensi', lisensi), kaki(orang));
     berhenti.push(pantauPesananSaya(orang.uid, daftar => gambarPesanan(pesanan, daftar), galat => pesanan.replaceChildren(gagal(galat.message))));
-    berhenti.push(pantauLisensiSaya(orang.uid, daftar => gambarLisensi(lisensi, daftar), galat => lisensi.replaceChildren(gagal(galat.message))));
+    if (adaServer) berhenti.push(pantauLisensiSaya(orang.uid, daftar => gambarLisensi(lisensi, daftar), galat => lisensi.replaceChildren(gagal(galat.message))));
+    // Tanpa server lisensi, kodenya dibuat penjual untuk satu komputer dan dikirim lewat WhatsApp.
+    else lisensi.replaceChildren(buat('p', { textContent: 'Sesudah pesanan lunas, buka Pengaturan, Kode lisensi di aplikasinya, lalu kirim kode komputer yang tampil di sana. Kode lisensinya kami balas lewat WhatsApp.' }),
+      buat('div', { className: 'sela' }, buat('a', { className: 'tombol', href: tautanWa('Halo, ini kode komputer untuk lisensi Apotek saya: '), textContent: 'Kirim kode komputer lewat WhatsApp' })));
   } catch (galat) { wadah.replaceChildren(gagal(sebab(galat), () => location.reload())); }
 });
 
