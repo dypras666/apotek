@@ -76,7 +76,8 @@ h4 { margin: 0; font-size: 1.0625rem; line-height: 1.4; font-weight: 700; }
 .botol a:not(.tombol) { color: #fff; }
 
 .atas .lebar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
-.merek { font: 700 2rem/1 var(--angka); font-stretch: 75%; text-decoration: none; padding: .4rem 0; }
+.merek { display: inline-flex; align-items: center; gap: .5rem; font: 700 2rem/1 var(--angka); font-stretch: 75%; text-decoration: none; padding: .4rem 0; }
+.merek img { width: 2rem; height: 2rem; }
 .tombol-menu { min-height: 2.75rem; padding: .375rem 1rem; border: 1.5px solid #7fa79c; border-radius: 10px; background: transparent; color: #fff; font-weight: 650; cursor: pointer; }
 .menu { inset: 4.5rem 0 auto; width: auto; margin: 0; padding: .5rem var(--pinggir) 1.25rem; border: 0; border-bottom: 1px solid #fff; background: var(--botol); color: #fff; }
 .menu a { display: flex; align-items: center; min-height: 3rem; font-weight: 600; text-decoration: none; }
