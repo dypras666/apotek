@@ -62,7 +62,7 @@ function kartuPesanan(pesanan) {
     kabar.className = 'salah';
     if (!(angka >= 1000)) { kabar.textContent = 'Isi harganya dalam rupiah.'; harga.focus(); return; }
     if (!(kursi >= 1 && kursi <= 100)) { kabar.textContent = 'Jumlah komputer antara 1 dan 100.'; komputer.focus(); return; }
-    jalankan(kirimHarga, kabar, () => ubahPesanan(nomor, { harga: angka, komputer: kursi, masaHari: Number(lama.value), catatanPenjual: catatan.value.trim() || null, status: 'menunggu' }), 'Harga terkirim.');
+    jalankan(kirimHarga, kabar, () => ubahPesanan(nomor, { harga: angka, komputer: kursi, masaHari: Number(lama.value), catatanPenjual: catatan.value.trim() || null, status: 'menunggu', bayar: null }), 'Harga terkirim.');
   } });
   const tanya = (tulisan, kelas, pertanyaan, kerja) => buat('button', { className: kelas, type: 'button', textContent: tulisan, onclick: async kejadian => { const pemicu = kejadian.currentTarget; if (await yakin(...pertanyaan)) jalankan(pemicu, kabar, kerja); } });
   const kabari = `Halo ${pesanan.nama}, harga Apotek untuk ${pesanan.apotek} (${isiPesanan(pesanan)}) ${rupiah(pesanan.harga ?? 0)}, ${masa(pesanan.masaHari)}. Pembayarannya bisa lewat halaman Akun di situs kami.`;
@@ -71,6 +71,7 @@ function kartuPesanan(pesanan) {
     buat('p', {}, `${isiPesanan(pesanan) || 'Tanpa perangkat'}. ${pesanan.nama}, `, buat('a', { href: `https://wa.me/${pesanan.wa}`, textContent: `WhatsApp ${pesanan.wa}` }), `, ${pesanan.email}`),
     pesanan.catatan && buat('p', { className: 'tulisan', textContent: `Catatan pembeli: ${pesanan.catatan}` }),
     buat('p', { className: 'kecil redup', textContent: `Dipesan ${tanggalJam(pesanan.dibuat)}, nomor ${nomor}` }),
+    pesanan.bayar?.masalah && buat('p', { className: 'salah', textContent: pesanan.bayar.masalah }),
     !buka && pesanan.harga > 0 && buat('p', {}, 'Harga ', buat('strong', { textContent: rupiah(pesanan.harga) }), ` untuk ${pesanan.komputer} komputer, ${masa(pesanan.masaHari)}`),
     pesanan.status === 'lunas' && (pesanan.lisensi ? buat('p', {}, 'Kode lisensi: ', buat('strong', { className: 'pilih-semua', textContent: pesanan.lisensi }))
       : buat('p', { className: 'salah', textContent: adaServer ? 'Kode lisensi sedang diterbitkan. Bila tidak muncul dalam satu menit, periksa log Cloud Functions.' : 'Server lisensi belum dipasang, jadi kode lisensinya belum terbit.' })),

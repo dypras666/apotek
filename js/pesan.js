@@ -2,14 +2,12 @@
 // Sesudahnya pesanan disimpan ke akun Google pembeli, supaya harga, pembayaran, dan kode lisensinya terlihat di halaman Akun.
 import { buat, ingat, nomorWa, tautanWa } from './situs.js';
 import { bacaAnggota, buatPesanan, masukGoogle, pantauMasuk, sebab, simpanAnggota, tersedia } from './api.js';
-import { unduhan } from './pengaturan.js';
 
 const formulir = document.querySelector('#pesan'), kabar = document.querySelector('#kabar-pesan'), tombol = document.querySelector('#kirim'), masuk = document.querySelector('#masuk-pesan');
 const isian = nama => formulir.elements[nama];
 let orang = null, profil = null;
 
 isian('apotek').value = ingat.baca('apotek') ?? '';
-if (unduhan) document.querySelector('#langkah-akhir').textContent = 'Sesudah pembayaran masuk, kode lisensinya muncul di halaman Akun.';
 
 function baca() {
   const bilangan = nama => Math.min(50, Math.max(0, Math.trunc(Number(isian(nama).value) || 0)));

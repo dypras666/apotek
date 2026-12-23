@@ -66,9 +66,10 @@ const namaSistem = { win: 'Windows', mac: 'Mac', ios: 'iPhone atau iPad' };
 /** Kelompok langkah, berurutan. Tiap langkah: id, judul, rinci, bab panduan, dan syaratnya. Judul dan rinci boleh bergantung pada jawaban. */
 const kelompok = [
   ['Siapkan', [
-    { id: 'berkas', ke: 'pesan.html', teks: 'Halaman pesan',
-      judul: jawab => (jawab.utama === 'ios' ? 'Minta undangan untuk iPhone atau iPad Anda' : `Pesan aplikasinya, lalu simpan ${jawab.utama === 'win' ? 'Apotek.exe' : 'Apotek-Mac.zip'} yang dikirim`),
-      rinci: jawab => (jawab.utama === 'ios' ? 'Versi ini belum ada di App Store. Undangannya dikirim lewat WhatsApp.' : 'Simpan juga salinannya di flashdisk, untuk memasang ulang kelak.') },
+    { id: 'berkas', ke: 'index.html', teks: 'Halaman depan', syarat: komputer,
+      judul: jawab => `Unduh ${jawab.utama === 'win' ? 'Apotek.exe' : 'Apotek-Mac.zip'} dari halaman depan`,
+      rinci: 'Gratis dicoba 30 hari. Sesudah itu pesan kode lisensinya di halaman pesan.' },
+    { id: 'undangan', ke: 'pesan.html', teks: 'Halaman pesan', syarat: jawab => !komputer(jawab), judul: 'Minta undangan untuk iPhone atau iPad Anda', rinci: 'Versi ini belum ada di App Store. Undangannya dikirim lewat WhatsApp.' },
     { id: 'data-apotek', bab: 'siapkan', judul: 'Kumpulkan data apotek dan apoteker penanggung jawab', rinci: 'Nama, alamat, telepon, nomor SIA, serta nama lengkap dan nomor SIPA apotekernya.' },
     { id: 'kunci-disk', bab: 'memasang', syarat: komputer,
       judul: jawab => `Nyalakan ${jawab.utama === 'win' ? 'BitLocker' : 'FileVault'} dan beri kata sandi pada akun komputernya`,

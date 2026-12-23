@@ -16,6 +16,5 @@ export const emulator = false;
 
 export const versiFirebase = '13.5.1';
 
-// Alamat unduhan untuk umum, diisi sesudah kunci lisensi terbit: { windows: 'https://…/Apotek.exe', mac: 'https://…/Apotek-Mac.zip' }.
-// Selama null, situs tidak menampilkan unduhan dan pemasangnya dikirim penjual sesudah pesanan dibayar.
-export const unduhan = null;
+// Alamat unduhan untuk umum. Selalu mengarah ke rilis terbaru di repo publik, jadi tidak perlu diubah tiap versi (lihat Desktop/paket/rilis-publik.sh).
+export const unduhan = { windows: 'https://github.com/dypras666/apotek/releases/latest/download/Apotek.exe', mac: 'https://github.com/dypras666/apotek/releases/latest/download/Apotek-Mac.zip' };
