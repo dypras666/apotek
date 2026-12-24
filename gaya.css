@@ -441,6 +441,19 @@ fieldset.isian { min-width: 0; margin: 0; padding: 0; border: 0; }
   .hari.pilih .foto img { max-height: 38rem; }
 }
 
+/* Bingkai komputer dan HP di bagian atas. Bayangannya hanya di HP, supaya terbaca berada di depan layar komputer. */
+@media (min-width: 60rem) { .depan .lebar { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); align-items: center; } }
+.perangkat { position: relative; padding: 0 9% 2rem 0; }
+.layar-komputer { overflow: hidden; border: 8px solid #06231d; border-radius: 12px; outline: 1px solid #7fa79c; background: var(--kertas); }
+.layar-hp { position: absolute; right: 0; bottom: 0; width: 25%; overflow: hidden; border: 5px solid #06231d; border-radius: 16px; outline: 1px solid #7fa79c; background: var(--kertas); box-shadow: 0 12px 28px rgb(0 0 0 / .4); }
+.perangkat img { width: 100%; }
+
+.pilih-alat { display: flex; gap: 1.5rem; margin-top: 1.5rem; border-bottom: 1px solid var(--garis); }
+.pilih-alat button { min-height: 2.75rem; margin-bottom: -1px; padding: .25rem .125rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--redup); font: 700 1.5rem/1.15 var(--angka); font-stretch: 75%; cursor: pointer; }
+.pilih-alat button[aria-pressed="true"] { border-bottom-color: var(--botol); color: var(--tinta); }
+.pilih-alat ~ .hari { margin-top: 1.25rem; }
+.hari.hp .foto img { border: 6px solid var(--tinta); border-radius: 22px; }
+
 /* ---------- Halaman akun ---------- */
 
 .akun { display: grid; gap: 1.5rem; align-content: start; }

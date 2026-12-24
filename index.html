@@ -3,17 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apotek, aplikasi apotek yang tetap jalan tanpa internet</title>
-<meta name="description" content="Kasir, stok per batch, resep, ruang dokter, pembelian, dan laporan apotek dalam satu aplikasi untuk Windows, Mac, iPhone, dan iPad. Datanya tersimpan di komputer apotek.">
+<title>Aplikasi apotek offline: kasir, stok, resep, dan laporan | Apotek</title>
+<meta name="description" content="Aplikasi kasir apotek yang tetap jalan tanpa internet: stok per batch, resep, pembelian, dan laporan. Untuk Windows, Mac, dan Android. Gratis dicoba 30 hari.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://dypras666.github.io/apotek/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
-<meta property="og:title" content="Aplikasi apotek yang tetap jalan tanpa internet">
-<meta property="og:description" content="Kasir, stok per batch, resep, ruang dokter, pembelian, dan laporan dalam satu aplikasi.">
+<meta property="og:title" content="Aplikasi apotek offline: kasir, stok, resep, dan laporan">
+<meta property="og:description" content="Aplikasi kasir apotek yang tetap jalan tanpa internet: stok per batch, resep, pembelian, dan laporan. Untuk Windows, Mac, dan Android. Gratis dicoba 30 hari.">
 <meta property="og:url" content="https://dypras666.github.io/apotek/">
+<meta property="og:site_name" content="Apotek">
 <meta property="og:image" content="https://dypras666.github.io/apotek/gambar/bagikan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Apotek: kasir, stok, dan resep untuk apotek. Tetap jalan saat internet mati.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E4A3F">
 <link rel="icon" href="gambar/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="gambar/ikon-180.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://dypras666.github.io/apotek/#situs","url":"https://dypras666.github.io/apotek/","name":"Apotek","inLanguage":"id"},{"@type":"SoftwareApplication","@id":"https://dypras666.github.io/apotek/#aplikasi","name":"Apotek","description":"Aplikasi kasir apotek yang tetap jalan tanpa internet: stok per batch, resep, pembelian, dan laporan. Untuk Windows, Mac, dan Android. Gratis dicoba 30 hari.","url":"https://dypras666.github.io/apotek/","inLanguage":"id","applicationCategory":"BusinessApplication","applicationSubCategory":"Aplikasi kasir dan pengelolaan apotek","operatingSystem":"Windows 10, Windows 11, macOS 13, Android 8.0, iOS 17","image":"https://dypras666.github.io/apotek/gambar/bagikan.png","screenshot":["https://dypras666.github.io/apotek/gambar/kasir.webp","https://dypras666.github.io/apotek/gambar/laporan.webp","https://dypras666.github.io/apotek/gambar/resep-kaji.webp"],"downloadUrl":"https://github.com/dypras666/apotek/releases/latest/download/Apotek.exe","featureList":["Kasir dengan pemindai barcode","Stok per batch dan tanggal kedaluwarsa","Pengkajian resep dan peringatan alergi","Ruang dokter dan antrean pasien","Pembelian dan terima barang dari PBF","Buka dan tutup shift","Laporan penjualan dan laba kotor","Tetap jalan tanpa internet"],"softwareHelp":{"@type":"CreativeWork","name":"Panduan","url":"https://dypras666.github.io/apotek/panduan.html"},"isPartOf":{"@id":"https://dypras666.github.io/apotek/#situs"}}]}</script>
 <link rel="stylesheet" href="gaya.css">
 <script type="module" src="js/situs.js"></script>
 <script type="module" src="js/depan.js"></script>
@@ -48,6 +56,10 @@
       </div>
       <p class="untuk"><strong>Gratis dicoba 30 hari.</strong> <a href="pasang.html">Cara memasangnya</a></p>
     </div>
+    <div class="perangkat">
+      <div class="layar-komputer"><img src="gambar/kasir.webp" width="1180" height="760" alt="Layar kasir di komputer, dengan data contoh: daftar obat di kiri dan keranjang di kanan."></div>
+      <div class="layar-hp"><img src="gambar/hp-kasir.webp" width="645" height="1398" alt="Layar kasir di iPhone, dengan data contoh."></div>
+    </div>
   </div>
 </section>
 
@@ -56,7 +68,7 @@
     <h2 id="hari">Tampilan aplikasinya</h2>
     <div class="garis"></div>
     <p class="pengantar">Foto dari aplikasinya, dengan data contoh.</p>
-    <div class="hari">
+    <div class="hari" data-alat="Komputer">
       <article class="kejadian lebar-penuh">
         <p class="jam">Kasir</p>
         <div class="kata"><h3>Obat masuk keranjang lewat tiga huruf atau satu pindaian</h3></div>
@@ -91,6 +103,43 @@
         <p class="jam">Ruang dokter</p>
         <div class="kata"><h3>Antrean dan alergi pasien di satu layar</h3></div>
         <figure class="foto"><picture><source media="(max-width: 40rem)" srcset="gambar/dokter-hp.webp" width="572" height="712"><img src="gambar/dokter.webp" width="964" height="712" loading="lazy" alt="Layar ruang dokter: antrean di kiri, peringatan alergi, keluhan, dan pengukuran pasien di kanan."></picture></figure>
+      </article>
+    </div>
+    <div class="hari hp" data-alat="iPhone">
+      <article class="kejadian lebar-penuh">
+        <p class="jam">Kasir</p>
+        <div class="kata"><h3>Cari obat, lalu bayar</h3></div>
+        <figure class="foto"><img src="gambar/hp-kasir.webp" width="645" height="1398" loading="lazy" alt="Layar Kasir di iPhone, dengan data contoh."></figure>
+      </article>
+      <article class="kejadian lebar-penuh">
+        <p class="jam">Obat dan stok</p>
+        <div class="kata"><h3>Stok dan rak tiap obat</h3></div>
+        <figure class="foto"><img src="gambar/hp-obat.webp" width="645" height="1398" loading="lazy" alt="Layar Obat dan stok di iPhone, dengan data contoh."></figure>
+      </article>
+      <article class="kejadian lebar-penuh">
+        <p class="jam">Dokter</p>
+        <div class="kata"><h3>Antrean dokter hari ini</h3></div>
+        <figure class="foto"><img src="gambar/hp-dokter.webp" width="645" height="1398" loading="lazy" alt="Layar Dokter di iPhone, dengan data contoh."></figure>
+      </article>
+      <article class="kejadian lebar-penuh">
+        <p class="jam">Pasien</p>
+        <div class="kata"><h3>Data pasien dan alerginya</h3></div>
+        <figure class="foto"><img src="gambar/hp-pasien.webp" width="645" height="1398" loading="lazy" alt="Layar Pasien di iPhone, dengan data contoh."></figure>
+      </article>
+      <article class="kejadian lebar-penuh">
+        <p class="jam">Shift</p>
+        <div class="kata"><h3>Uang di laci dan penjualan shift ini</h3></div>
+        <figure class="foto"><img src="gambar/hp-shift.webp" width="645" height="1398" loading="lazy" alt="Layar Shift di iPhone, dengan data contoh."></figure>
+      </article>
+      <article class="kejadian lebar-penuh">
+        <p class="jam">Laporan</p>
+        <div class="kata"><h3>Penjualan per hari</h3></div>
+        <figure class="foto"><img src="gambar/hp-laporan.webp" width="645" height="1398" loading="lazy" alt="Layar Laporan di iPhone, dengan data contoh."></figure>
+      </article>
+      <article class="kejadian lebar-penuh">
+        <p class="jam">Ringkasan</p>
+        <div class="kata"><h3>Yang perlu dikerjakan hari ini</h3></div>
+        <figure class="foto"><img src="gambar/hp-ringkasan.webp" width="645" height="1398" loading="lazy" alt="Layar Ringkasan di iPhone, dengan data contoh."></figure>
       </article>
     </div>
   </div>
