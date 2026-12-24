@@ -40,13 +40,12 @@
   <div class="lebar">
     <div>
       <h1>Aplikasi apotek yang tetap jalan tanpa internet</h1>
-      <p class="ajakan">Kasir, stok per batch, resep, ruang dokter, pembelian, dan laporan dalam satu aplikasi. Datanya tersimpan di komputer apotek Anda, bukan di server orang lain.</p>
-      <div class="jajar">
-        <a class="tombol" href="https://github.com/dypras666/apotek/releases/latest/download/Apotek.exe">Unduh untuk Windows</a>
-        <a class="tombol polos" href="https://github.com/dypras666/apotek/releases/latest/download/Apotek-Mac.zip">Unduh untuk Mac</a>
-        <a class="tombol polos" href="https://github.com/dypras666/apotek/releases/download/android/Apotek-Android.apk">Unduh untuk Android</a>
+      <p class="ajakan">Kasir, stok, resep, ruang dokter, dan laporan dalam satu aplikasi. Datanya disimpan di komputer Anda.</p>
+      <div class="unduh" id="unduh">
+        <a class="tombol" data-sistem="windows" href="https://github.com/dypras666/apotek/releases/latest/download/Apotek.exe">Unduh untuk Windows</a>
+        <p class="lain">Juga untuk <a data-sistem="mac" href="https://github.com/dypras666/apotek/releases/latest/download/Apotek-Mac.zip">Mac</a> dan <a data-sistem="android" href="https://github.com/dypras666/apotek/releases/download/android/Apotek-Android.apk">Android</a>.</p>
       </div>
-      <p class="untuk">Gratis dicoba 30 hari dengan semua fiturnya. Untuk Windows 10 dan 11 serta macOS 13 ke atas. Android 8.0 ke atas masih versi uji coba. iPhone dan iPad lewat undangan. <a href="pasang.html">Susun cara memasangnya</a>.</p>
+      <p class="untuk"><strong>Gratis dicoba 30 hari.</strong> <a href="pasang.html">Cara memasangnya</a></p>
     </div>
     <div class="tempel">
       <label for="nama-apotek">Tulis nama apotek Anda di etiketnya</label>
@@ -71,7 +70,7 @@
         <label><input type="radio" name="jenis" value="minum" checked>Obat minum</label>
         <label><input type="radio" name="jenis" value="luar">Obat luar</label>
       </fieldset>
-      <p class="ket">Putih atau biru dipilih aplikasi dari bentuk obatnya. Etiket seperti ini bisa dicetak di printer struk biasa, jadi printer label tidak wajib.</p>
+      <p class="ket">Bisa dicetak di printer struk biasa.</p>
     </div>
   </div>
 </section>
@@ -80,13 +79,13 @@
   <div class="lebar">
     <h2 id="hari">Satu hari di apotek</h2>
     <div class="garis"></div>
-    <p class="pengantar">Fotonya diambil dari versi komputer dengan data contoh, yang juga bisa Anda buka sendiri untuk latihan.</p>
+    <p class="pengantar">Foto dari aplikasinya, dengan data contoh.</p>
     <div class="hari">
       <article class="kejadian">
         <p class="jam">07.00</p>
         <div class="kata">
           <h3>Laci dihitung sebelum pembeli pertama datang</h3>
-          <p>Kasir pagi membaca pesan dari shift sebelumnya, menghitung uang di laci, lalu menekan satu tombol. Sejak itu setiap nota tercatat atas namanya.</p>
+          <p>Kasir menghitung uang di laci, lalu menekan satu tombol.</p>
         </div>
         <figure class="foto"><img src="gambar/buka-shift.webp" width="634" height="580" loading="lazy" alt="Layar buka shift: pesan dari shift pagi, pilihan giliran, dan uang di laci Rp 257.500."></figure>
       </article>
@@ -95,7 +94,7 @@
         <p class="jam">08.15</p>
         <div class="kata">
           <h3>Obat masuk keranjang lewat tiga huruf atau satu pindaian</h3>
-          <p><kbd>F2</kbd> untuk mencari, <kbd>Enter</kbd> untuk menambah, <kbd>Ctrl+Enter</kbd> untuk membayar. Batch yang paling dulu kedaluwarsa dipilihkan sendiri, dan batch yang sudah lewat tanggal tidak bisa terjual.</p>
+          <p><kbd>F2</kbd> mencari, <kbd>Enter</kbd> menambah, <kbd>Ctrl+Enter</kbd> membayar. Batch yang paling dulu kedaluwarsa dipilihkan sendiri.</p>
         </div>
         <figure class="foto"><picture><source media="(max-width: 40rem)" srcset="gambar/kasir-hp.webp" width="405" height="712"><img src="gambar/kasir.webp" width="1180" height="760" loading="lazy" alt="Layar kasir: daftar obat beserta stok dan raknya di kiri, keranjang berisi tiga obat dengan total Rp 23.500 di kanan."></picture></figure>
       </article>
@@ -104,7 +103,7 @@
         <p class="jam">10.30</p>
         <div class="kata">
           <h3>Alergi pasien muncul sebelum obatnya disiapkan</h3>
-          <p>Resepnya amoxicillin, padahal pasiennya pernah ruam karena obat itu. Peringatannya berwarna hitam, dan resep tidak bisa disetujui sebelum apoteker menuliskan keputusannya.</p>
+          <p>Resep tidak bisa disetujui sebelum apoteker menuliskan keputusannya.</p>
         </div>
         <figure class="foto"><img src="gambar/resep-kaji.webp" width="578" height="490" loading="lazy" alt="Pengkajian resep dengan kotak hitam bertuliskan Pasien alergi Amoxicillin, daftar periksa, dan kolom keputusan apoteker."></figure>
       </article>
@@ -113,7 +112,7 @@
         <p class="jam">13.00</p>
         <div class="kata">
           <h3>Kiriman PBF dicocokkan dengan surat pesanannya</h3>
-          <p>Pindai kode 2D di kemasan, lalu nomor batch dan tanggal kedaluwarsanya terisi. Kalau diketik, cukup <kbd>1128</kbd> untuk 30 November 2028.</p>
+          <p>Pindai kode 2D di kemasan, lalu batch dan tanggal kedaluwarsanya terisi.</p>
         </div>
         <figure class="foto"><picture><source media="(max-width: 40rem)" srcset="gambar/terima-hp.webp" width="460" height="108"><img src="gambar/terima.webp" width="960" height="649" loading="lazy" alt="Lembar terima barang: nomor faktur, jumlah yang datang, nomor batch, tanggal kedaluwarsa, dan harga beli."></picture></figure>
       </article>
@@ -122,7 +121,7 @@
         <p class="jam">14.00</p>
         <div class="kata">
           <h3>Selisih kas ketahuan sebelum kasirnya pulang</h3>
-          <p>Hitung uang di laci, lalu aplikasi membandingkannya dengan yang seharusnya ada. Selisih di atas batas Anda meminta PIN atasan. Pesan untuk kasir siang muncul saat shift berikutnya dibuka.</p>
+          <p>Aplikasi membandingkan uang di laci dengan yang seharusnya ada.</p>
         </div>
         <figure class="foto"><img src="gambar/tutup-shift.webp" width="576" height="576" loading="lazy" alt="Lembar tutup shift pagi: uang di laci, hitung per lembar, dan pesan untuk shift berikutnya."></figure>
       </article>
@@ -131,7 +130,7 @@
         <p class="jam">21.00</p>
         <div class="kata">
           <h3>Laporannya sudah jadi</h3>
-          <p>Penjualan, laba kotor, obat terlaris, modal di rak, dan utang ke PBF. Semuanya bisa dicetak atau disimpan untuk Excel.</p>
+          <p>Penjualan, laba kotor, obat terlaris, dan utang ke PBF. Bisa dicetak atau disimpan untuk Excel.</p>
         </div>
         <figure class="foto"><picture><source media="(max-width: 40rem)" srcset="gambar/laporan-hp.webp" width="522" height="176"><img src="gambar/laporan.webp" width="964" height="692" loading="lazy" alt="Laporan penjualan 7 hari dengan data contoh: penjualan bersih Rp 847.500 dan grafik batang per hari."></picture></figure>
       </article>
@@ -143,7 +142,7 @@
   <div class="lebar">
     <h2 id="putus">Internetnya mati, kasirnya tidak</h2>
     <div class="garis"></div>
-    <p class="pengantar">Setiap perangkat menyimpan salinan datanya sendiri. Putuskan sambungannya di peragaan ini, jual beberapa obat, lalu sambungkan lagi.</p>
+    <p class="pengantar">Putuskan sambungannya, jual beberapa obat, lalu sambungkan lagi.</p>
     <div class="putus" id="peragaan">
       <div class="tempat">
         <div class="alat">
@@ -174,15 +173,15 @@
   <div class="lebar">
     <h2 id="peran">Menunya mengikuti siapa yang masuk</h2>
     <div class="garis"></div>
-    <p class="pengantar">Setiap orang punya PIN sendiri, dan setiap tindakan tercatat atas namanya. Hak tiap peran bisa Anda ubah.</p>
+    <p class="pengantar">Setiap orang punya PIN sendiri, dan haknya bisa Anda ubah.</p>
     <div class="peran">
       <dl class="lembar">
-        <div><dt>Pemilik</dt><dd>Semua menu, laba dan harga pokok, hak akses, perangkat, dan cadangan data.</dd></div>
-        <div><dt>Apoteker</dt><dd>Mengkaji resep, mencatat konseling, menyiapkan laporan narkotika dan psikotropika, stok, dan pembelian.</dd></div>
-        <div><dt>Dokter</dt><dd>Memanggil antrean, menulis pemeriksaan dan diagnosis, lalu mengirim resepnya langsung ke apotek. Surat sakit dan rujukan dicetak dari layar yang sama.</dd></div>
-        <div><dt>Asisten apoteker</dt><dd>Menyiapkan resep, mencetak etiket, menghitung stok opname, dan menerima barang.</dd></div>
-        <div><dt>Gudang</dt><dd>Stok per batch dan rak, suhu kulkas obat, surat pesanan, dan retur ke PBF.</dd></div>
-        <div><dt>Kasir</dt><dd>Penjualan, shift dan kas, piutang, serta pendaftaran antrean dokter.</dd></div>
+        <div><dt>Pemilik</dt><dd>Semua menu, laba, hak akses, dan cadangan data.</dd></div>
+        <div><dt>Apoteker</dt><dd>Kajian resep, konseling, laporan narkotika, stok, dan pembelian.</dd></div>
+        <div><dt>Dokter</dt><dd>Antrean, pemeriksaan, dan resep yang langsung masuk ke apotek.</dd></div>
+        <div><dt>Asisten apoteker</dt><dd>Resep, etiket, stok opname, dan terima barang.</dd></div>
+        <div><dt>Gudang</dt><dd>Stok per batch, suhu kulkas, surat pesanan, dan retur.</dd></div>
+        <div><dt>Kasir</dt><dd>Penjualan, shift, piutang, dan antrean dokter.</dd></div>
       </dl>
       <figure class="foto"><picture><source media="(max-width: 40rem)" srcset="gambar/dokter-hp.webp" width="572" height="712"><img src="gambar/dokter.webp" width="964" height="712" loading="lazy" alt="Layar ruang dokter: antrean di kiri, peringatan alergi, keluhan, dan pengukuran pasien di kanan."></picture><figcaption>Ruang dokter, dengan antrean dan alergi pasien di satu layar.</figcaption></figure>
     </div>
@@ -193,11 +192,11 @@
   <div class="lebar">
     <h2 id="kertas">Yang keluar dari printer</h2>
     <div class="garis"></div>
-    <p class="pengantar">Tiga lembar ini dibuat aplikasinya dari data contoh. Nama apotek, alamat, dan SIPA mengikuti isi pengaturan Anda.</p>
+    <p class="pengantar">Dibuat aplikasinya dari data contoh.</p>
     <div class="kertas">
-      <figure><img src="gambar/nota.webp" width="472" height="644" loading="lazy" alt="Nota penjualan tiga obat dengan total Rp 23.500, uang tunai, dan kembalian."><figcaption><strong>Nota</strong>Kertas 58 atau 80 mm. Bisa juga dikirim lewat WhatsApp atau disimpan sebagai PDF.</figcaption></figure>
-      <figure><img src="gambar/etiket.webp" width="472" height="475" loading="lazy" alt="Etiket obat dengan nama apotek, nama pasien, dan aturan pakai 1 x sehari 1 kapsul sebelum makan."><figcaption><strong>Etiket</strong>Di printer struk, printer label, atau kertas stiker A4.</figcaption></figure>
-      <figure><img src="gambar/surat-pesanan.webp" width="537" height="760" loading="lazy" alt="Surat pesanan A4 kepada PBF, lengkap dengan jumlah dalam angka dan huruf serta tempat tanda tangan apoteker."><figcaption><strong>Surat pesanan</strong>A4, dipisah menurut golongan obatnya. Narkotika dibuatkan satu surat untuk setiap obat.</figcaption></figure>
+      <figure><img src="gambar/nota.webp" width="472" height="644" loading="lazy" alt="Nota penjualan tiga obat dengan total Rp 23.500, uang tunai, dan kembalian."><figcaption><strong>Nota</strong>Kertas 58 atau 80 mm, atau PDF.</figcaption></figure>
+      <figure><img src="gambar/etiket.webp" width="472" height="475" loading="lazy" alt="Etiket obat dengan nama apotek, nama pasien, dan aturan pakai 1 x sehari 1 kapsul sebelum makan."><figcaption><strong>Etiket</strong>Printer struk, printer label, atau stiker A4.</figcaption></figure>
+      <figure><img src="gambar/surat-pesanan.webp" width="537" height="760" loading="lazy" alt="Surat pesanan A4 kepada PBF, lengkap dengan jumlah dalam angka dan huruf serta tempat tanda tangan apoteker."><figcaption><strong>Surat pesanan</strong>A4, dipisah menurut golongan obatnya.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -206,20 +205,20 @@
   <div class="lebar">
     <h2 id="golongan">Tiap golongan obat punya jalurnya sendiri</h2>
     <div class="garis"></div>
-    <p class="pengantar">Golongannya diisi sekali di data obat. Sesudah itu kasir, surat pesanan, dan tempat simpannya ikut menyesuaikan.</p>
+    <p class="pengantar">Isi golongannya sekali. Kasir, surat pesanan, dan tempat simpannya menyesuaikan.</p>
     <table class="tabel susun" style="margin-top:2rem">
       <thead><tr><th scope="col">Golongan</th><th scope="col">Di kasir</th><th scope="col">Saat memesan</th><th scope="col">Tempat simpan</th></tr></thead>
       <tbody>
         <tr><th scope="row"><span class="golongan"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="#1E8E3E" stroke="#000" stroke-width="2"/></svg>Obat bebas</span></th>
           <td data-kolom="Di kasir">Langsung dijual.</td><td data-kolom="Saat memesan">Surat pesanan reguler.</td><td data-kolom="Tempat simpan">Rak biasa.</td></tr>
         <tr><th scope="row"><span class="golongan"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="#1A5FB4" stroke="#000" stroke-width="2"/></svg>Obat bebas terbatas</span></th>
-          <td data-kolom="Di kasir">Langsung dijual. Untuk dekstrometorfan, umur pembeli dipastikan 18 tahun ke atas.</td><td data-kolom="Saat memesan">Surat reguler. Yang mengandung prekursor dibuatkan surat tersendiri.</td><td data-kolom="Tempat simpan">Rak biasa.</td></tr>
+          <td data-kolom="Di kasir">Langsung dijual. Dekstrometorfan hanya untuk 18 tahun ke atas.</td><td data-kolom="Saat memesan">Reguler. Prekursor dengan surat tersendiri.</td><td data-kolom="Tempat simpan">Rak biasa.</td></tr>
         <tr><th scope="row"><span class="golongan"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="#C62828" stroke="#000" stroke-width="2"/><text x="13" y="19" text-anchor="middle" font-size="17" font-weight="900" font-family="Arial, sans-serif">K</text></svg>Obat keras</span></th>
-          <td data-kolom="Di kasir">Lewat resep, atau oleh orang yang Anda beri hak menyerahkannya tanpa resep.</td><td data-kolom="Saat memesan">Surat pesanan reguler.</td><td data-kolom="Tempat simpan">Rak biasa.</td></tr>
+          <td data-kolom="Di kasir">Lewat resep, atau oleh orang yang Anda beri hak.</td><td data-kolom="Saat memesan">Surat pesanan reguler.</td><td data-kolom="Tempat simpan">Rak biasa.</td></tr>
         <tr><th scope="row"><span class="golongan"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="#C62828" stroke="#000" stroke-width="2"/><text x="13" y="19" text-anchor="middle" font-size="17" font-weight="900" font-family="Arial, sans-serif">K</text></svg>Psikotropika</span></th>
-          <td data-kolom="Di kasir">Hanya lewat resep yang lembar aslinya sudah diterima.</td><td data-kolom="Saat memesan">Surat khusus psikotropika.</td><td data-kolom="Tempat simpan">Lemari khusus, dan diingatkan opname tiap bulan.</td></tr>
+          <td data-kolom="Di kasir">Hanya dengan resep asli.</td><td data-kolom="Saat memesan">Surat khusus psikotropika.</td><td data-kolom="Tempat simpan">Lemari khusus, opname tiap bulan.</td></tr>
         <tr><th scope="row"><span class="golongan"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="#fff" stroke="#C62828" stroke-width="3"/><path d="M5 13h16M13 5v16" stroke="#C62828" stroke-width="5"/></svg>Narkotika</span></th>
-          <td data-kolom="Di kasir">Hanya lewat resep yang lembar aslinya sudah diterima.</td><td data-kolom="Saat memesan">Satu surat untuk satu obat.</td><td data-kolom="Tempat simpan">Lemari khusus, dan diingatkan opname tiap bulan.</td></tr>
+          <td data-kolom="Di kasir">Hanya dengan resep asli.</td><td data-kolom="Saat memesan">Satu surat untuk satu obat.</td><td data-kolom="Tempat simpan">Lemari khusus, opname tiap bulan.</td></tr>
       </tbody>
     </table>
     <p class="kecil redup" style="margin-top:1rem">Dasarnya <a href="https://e-pharm.kemkes.go.id/front/pdf/PMK052023.pdf">Permenkes Nomor 5 Tahun 2023</a>, <a href="https://www.peraturan.go.id/files/peraturan-bpom-no-5-tahun-2026.pdf">Peraturan BPOM Nomor 5 Tahun 2026</a>, dan <a href="https://peraturan.go.id/files/peraturan-bpom-no-12-tahun-2025.pdf">Peraturan BPOM Nomor 12 Tahun 2025</a>.</p>
@@ -231,12 +230,12 @@
     <h2 id="batas">Baca ini sebelum membeli</h2>
     <div class="awas batas">
       <ul>
-        <li><strong>Rekam medisnya belum tersambung ke Kementerian Kesehatan.</strong> <a href="https://www.peraturan.go.id/files/bn829-2022.pdf">Permenkes Nomor 24 Tahun 2022</a> mewajibkannya. Selama belum tersambung, jangan jadikan aplikasi ini rekam medis resmi Anda.</li>
-        <li><strong>Laporan SIPNAP tetap dikirim apoteker.</strong> Aplikasi menyiapkan rekap narkotika, psikotropika, dan prekursornya, tetapi tidak mengirimkannya.</li>
-        <li><strong>Peringatan alergi dan interaksi tidak menggantikan apoteker.</strong> Isinya hanya sebaik data yang dicatat di apotek Anda.</li>
-        <li><strong>Versi Android masih uji coba.</strong> Coba dulu dengan beberapa transaksi sebelum dipakai melayani pembeli.</li>
-        <li><strong>Windows dan Mac akan memperingatkan saat pertama dibuka.</strong> Aplikasinya belum memakai sertifikat berbayar. Cara membukanya ada di <a href="panduan.html#memasang">panduan</a>.</li>
-        <li><strong>Data di komputer tidak dikunci tersendiri.</strong> Nyalakan BitLocker di Windows atau FileVault di Mac, supaya isinya tidak terbaca bila komputernya hilang.</li>
+        <li><strong>Rekam medisnya belum tersambung ke Kementerian Kesehatan.</strong> Jangan dijadikan rekam medis resmi (<a href="https://www.peraturan.go.id/files/bn829-2022.pdf">Permenkes Nomor 24 Tahun 2022</a>).</li>
+        <li><strong>Laporan SIPNAP tetap dikirim apoteker.</strong> Aplikasi hanya menyiapkan rekapnya.</li>
+        <li><strong>Peringatan alergi dan interaksi tidak menggantikan apoteker.</strong></li>
+        <li><strong>Versi Android masih uji coba.</strong></li>
+        <li><strong>Windows dan Mac memperingatkan saat pertama dibuka.</strong> Cara membukanya ada di <a href="panduan.html#memasang">panduan</a>.</li>
+        <li><strong>Data di komputer tidak dikunci tersendiri.</strong> Nyalakan BitLocker atau FileVault.</li>
       </ul>
     </div>
   </div>
@@ -246,7 +245,7 @@
 <section class="pesan-akhir botol" aria-labelledby="pesan">
   <div class="lebar">
     <h2 id="pesan">Tanyakan harganya, sebutkan jumlah komputernya</h2>
-    <p>Aplikasinya bisa diunduh dan dicoba 30 hari tanpa membayar. Untuk memakainya terus, pesan kode lisensinya: balasannya berisi harga dan cara membayar. Versi iPhone dan iPad belum ada di App Store, dan undangan mencobanya gratis.</p>
+    <p>Coba dulu 30 hari. Untuk memakainya terus, pesan kode lisensinya. Undangan iPhone dan iPad gratis.</p>
     <div class="jajar">
       <a class="tombol" data-wa="pesan" href="https://wa.me/62881082311118">Pesan lewat WhatsApp</a>
       <a class="tombol polos" data-wa="undangan" href="https://wa.me/62881082311118">Minta undangan iPhone dan iPad</a>
