@@ -10,8 +10,13 @@ async function periksa() {
     if (!versi) return [null, `${nama} ini`, 'Versi iOS-nya tidak terbaca dari peramban ini. Lihat di Pengaturan, Umum, Mengenai. Yang dibutuhkan iOS 17 ke atas.'];
     return versi >= 17 ? [true, `${nama} dengan iOS ${versi}`, 'Bisa memakai Apotek. Versi ini dipasang lewat undangan.'] : [false, `${nama} dengan iOS ${versi}`, 'Apotek butuh iOS 17 ke atas. Perbarui sistemnya dulu bila bisa.'];
   }
-  if (/Android/.test(agen)) return [false, 'HP atau tablet Android', 'Android belum didukung. Pakai komputer Windows, Mac, iPhone, atau iPad.'];
   const rinci = await data?.getHighEntropyValues?.(['platformVersion', 'bitness']).catch(() => null);
+  if (/Android/.test(agen)) {
+    // Chrome selalu menulis "Android 10" di agennya; versi yang sebenarnya hanya ada di keterangan tambahan.
+    const versi = Number(rinci?.platformVersion.split('.')[0]) || Number(/Android (\d+)/.exec(agen)?.[1]);
+    if (!versi) return [null, 'HP atau tablet Android', 'Versi Android-nya tidak terbaca dari peramban ini. Lihat di Setelan, Tentang ponsel. Yang dibutuhkan Android 8.0 ke atas.'];
+    return versi >= 8 ? [true, `HP atau tablet Android ${rinci ? versi : ''}`.trim(), 'Bisa memakai Apotek. Versi Android masih uji coba.'] : [false, `HP atau tablet Android ${versi}`, 'Apotek butuh Android 8.0 ke atas.'];
+  }
   if (/Windows/.test(agen)) {
     if (/Windows NT (5|6)\./.test(agen)) return [false, 'Windows 8 atau yang lebih lama', 'Apotek butuh Windows 10 atau 11.'];
     if (rinci?.bitness === '32' || (!rinci && !/Win64|WOW64|x64/.test(agen))) return [false, 'Windows 32-bit', 'Apotek butuh Windows 64-bit.'];

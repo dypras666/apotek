@@ -121,7 +121,7 @@ const kelompok = [
 
 /** Hal yang harus diketahui sebelum mulai, sesuai jawabannya. */
 const catatan = [
-  [jawab => punya(jawab, 'android'), 'HP dan tablet Android belum didukung.', 'Untuk perangkat itu, pakai iPhone, iPad, atau komputer.'],
+  [jawab => punya(jawab, 'android'), 'Versi Android masih uji coba.', 'Berkasnya diunduh dari halaman depan. Coba dulu dengan beberapa transaksi sebelum dipakai melayani pembeli.'],
   [jawab => jawab.dokter === 'ya', 'Rekam medisnya belum tersambung ke Kementerian Kesehatan.', 'Permenkes Nomor 24 Tahun 2022 mewajibkannya, jadi catatan di aplikasi ini belum bisa dijadikan rekam medis resmi.'],
   [jawab => jawab.utama === 'ios' && bersama(jawab), 'iPhone dan iPad hanya menjadi server selama aplikasinya terbuka di layar.', 'Bila ada komputer di apotek, lebih baik komputer itu yang menyimpan data utama.'],
   [jawab => bersama(jawab) && punya(jawab, 'ios') && (punya(jawab, 'win') || punya(jawab, 'mac')), 'Gabungan iPhone atau iPad dengan komputer masih dalam tahap uji.', 'Coba dulu dengan beberapa transaksi sebelum dipakai melayani pembeli.'],

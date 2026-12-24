@@ -23,4 +23,5 @@ export const emulator = false;
 export const versiFirebase = '13.5.1';
 
 // Alamat unduhan untuk umum. Selalu mengarah ke rilis terbaru di repo publik, jadi tidak perlu diubah tiap versi (lihat Desktop/paket/rilis-publik.sh).
-export const unduhan = { windows: 'https://github.com/dypras666/apotek/releases/latest/download/Apotek.exe', mac: 'https://github.com/dypras666/apotek/releases/latest/download/Apotek-Mac.zip' };
+// Android punya rilis sendiri bertanda `android`, yang berkasnya ditimpa tiap kali (lihat Android/rilis-publik.sh).
+export const unduhan = { windows: 'https://github.com/dypras666/apotek/releases/latest/download/Apotek.exe', mac: 'https://github.com/dypras666/apotek/releases/latest/download/Apotek-Mac.zip', android: 'https://github.com/dypras666/apotek/releases/download/android/Apotek-Android.apk' };
