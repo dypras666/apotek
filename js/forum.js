@@ -37,9 +37,13 @@ function daftarTopik() {
     const semua = [...semat, ...terbaru.filter(topik => !topik.sematkan)].filter(topik => !saring || topik.kategori === saring).sort((a, b) => Boolean(b.sematkan) - Boolean(a.sematkan) || b.terakhir - a.terakhir);
     if (semua.length === 0) { isi.replaceChildren(kosong(saring ? 'Belum ada topik di bagian ini' : 'Belum ada topik', 'Tulis pertanyaan atau saran Anda. Pemakai lain dan penjual bisa membalasnya.')); return; }
     isi.replaceChildren(...semua.map(topik => buat('a', { className: 'topik', href: `#t=${topik.id}` },
-      buat('strong', { textContent: topik.judul }), topik.sematkan && ' ', topik.sematkan && cap('Disematkan', 'jadi'), topik.kunci && ' ', topik.kunci && cap('Dikunci'),
-      buat('small', { textContent: `${kategori[topik.kategori] ?? 'Topik'}, oleh ${topik.nama}, ${topik.balasan ?? 0} balasan, terakhir ${tanggalJam(topik.terakhir)}` }))),
-    terbaru.length >= batas && buat('div', { className: 'kosong' }, buat('button', { className: 'tombol', type: 'button', textContent: 'Tampilkan topik yang lebih lama', onclick: () => { batas += 50; gambar(); } })));
+      buat('span', {},
+        buat('span', { className: 'tanda' }, cap(kategori[topik.kategori] ?? 'Topik'), topik.sematkan && cap('Disematkan', 'jadi'), topik.kunci && cap('Dikunci')),
+        buat('strong', { textContent: topik.judul }),
+        buat('small', { textContent: `${topik.nama}, terakhir ${tanggalJam(topik.terakhir)}` })),
+      buat('span', { className: 'hitung' }, buat('b', { textContent: String(topik.balasan ?? 0) }), 'balasan'))),
+    // replaceChildren menulis nilai false sebagai teks, jadi tombolnya disebar hanya bila ada.
+    ...(terbaru.length >= batas ? [buat('div', { className: 'kosong' }, buat('button', { className: 'tombol', type: 'button', textContent: 'Tampilkan topik yang lebih lama', onclick: () => { batas += 50; gambar(); } }))] : []));
   };
   const saatGagal = galat => isi.replaceChildren(gagal(galat.message, gambar));
   berhenti.push(pantauTopik(batas, daftar => { terbaru = daftar; susun(); }, saatGagal), pantauTopikSemat(daftar => { semat = daftar; susun(); }, saatGagal));
@@ -85,9 +89,9 @@ function topikBaru() {
 }
 
 function satuTopik(nomor) {
-  const kepala = buat('div', {}, memuat('Memuat topik')), balasan = buat('div'), bawah = buat('div');
+  const kepala = buat('div', {}, memuat('Memuat topik')), hitung = buat('h3', { className: 'judul-balasan' }), balasan = buat('div'), bawah = buat('div');
   let topik = null, keadaanBawah = null;
-  wadah.replaceChildren(kembali(), buat('article', { className: 'lembar' }, kepala, balasan), bawah);
+  wadah.replaceChildren(kembali(), buat('article', { className: 'lembar' }, kepala, hitung, balasan), bawah);
 
   // Formulir balasan hanya digambar ulang bila keadaannya berubah, supaya ketikan tidak hilang saat orang lain membalas.
   const gambarBawah = () => {
@@ -119,7 +123,7 @@ function satuTopik(nomor) {
     } });
     const hapus = tombol('Hapus topik', () => hapusTopik(topik.id), ['Hapus topik ini?', 'Topik dan semua balasannya hilang dan tidak bisa dikembalikan.', 'Hapus topik']);
     hapus.addEventListener('click', () => setTimeout(() => { if (!topik) location.hash = ''; }, 1500));
-    return buat('div', { className: 'tumpuk sela' }, buat('div', { className: 'jajar' },
+    return buat('div', { className: 'alat-penjual sela' }, buat('div', { className: 'jajar' },
       tombol(topik.sematkan ? 'Lepas sematan' : 'Sematkan', () => tandaiTopik(topik.id, { sematkan: !topik.sematkan })),
       tombol(topik.kunci ? 'Buka kunci' : 'Kunci topik', () => tandaiTopik(topik.id, { kunci: !topik.kunci })), hapus,
       tombol('Blokir penulisnya', () => blokir(topik.uid, topik.nama), [`Blokir ${topik.nama}?`, 'Orang ini tidak bisa menulis di forum lagi. Blokirnya bisa dibuka di halaman Kelola.', 'Blokir'])), kabar);
@@ -127,14 +131,14 @@ function satuTopik(nomor) {
 
   berhenti.push(pantauSatuTopik(nomor, isi => {
     topik = isi;
-    if (!isi) { kepala.replaceChildren(kosong('Topik ini tidak ada', 'Mungkin sudah dihapus.', buat('a', { className: 'tombol', href: '#', textContent: 'Lihat semua topik' }))); balasan.replaceChildren(); bawah.replaceChildren(); return; }
+    if (!isi) { kepala.replaceChildren(kosong('Topik ini tidak ada', 'Mungkin sudah dihapus.', buat('a', { className: 'tombol', href: '#', textContent: 'Lihat semua topik' }))); hitung.textContent = ''; balasan.replaceChildren(); bawah.replaceChildren(); return; }
     kepala.replaceChildren(buat('h2', { className: 'judul-kotak', textContent: isi.judul }),
       buat('p', { className: 'kecil redup' }, `${kategori[isi.kategori] ?? 'Topik'}, oleh ${isi.nama}, ${tanggalJam(isi.dibuat)}`, isi.penjual && ' ', isi.penjual && cap('Penjual', 'jadi'), isi.kunci && ' ', isi.kunci && cap('Dikunci')),
       buat('div', { className: 'garis' }), buat('p', { className: 'tulisan', textContent: isi.isi }), penjual && alatPenjual());
     gambarBawah();
   }, galat => kepala.replaceChildren(gagal(galat.message, gambar))));
 
-  berhenti.push(pantauBalasan(nomor, daftar => balasan.replaceChildren(...daftar.map(satu => {
+  berhenti.push(pantauBalasan(nomor, daftar => { hitung.textContent = daftar.length > 0 ? `${daftar.length} balasan` : ''; balasan.replaceChildren(...daftar.map(satu => {
     const kabar = kabarBaru();
     const tindakan = (tulisan, tanya, kerja) => buat('button', { className: 'tautan', type: 'button', textContent: tulisan, onclick: async kejadian => { const pemicu = kejadian.currentTarget; if (await yakin(...tanya)) jalankan(pemicu, kabar, kerja); } });
     return buat('div', { className: 'balasan' },
@@ -142,7 +146,7 @@ function satuTopik(nomor) {
         penjual && tindakan('Hapus', ['Hapus balasan ini?', 'Balasan yang dihapus tidak bisa dikembalikan.', 'Hapus balasan'], () => hapusBalasan(topik, satu.id)),
         penjual && tindakan('Blokir', [`Blokir ${satu.nama}?`, 'Orang ini tidak bisa menulis di forum lagi. Blokirnya bisa dibuka di halaman Kelola.', 'Blokir'], () => blokir(satu.uid, satu.nama))),
       buat('p', { className: 'tulisan', textContent: satu.isi }), penjual && kabar);
-  })), galat => balasan.replaceChildren(gagal(galat.message))));
+  })); }, galat => balasan.replaceChildren(gagal(galat.message))));
 }
 
 if (!tersedia) wadah.replaceChildren(belumDibuka('Forum'));

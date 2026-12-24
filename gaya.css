@@ -460,3 +460,24 @@ fieldset.isian { min-width: 0; margin: 0; padding: 0; border: 0; }
 .jalur li { padding-top: .5rem; border-top: 4px solid var(--garis); }
 .jalur .lewat { border-top-color: var(--botol); color: var(--botol); }
 .jalur .lewat::before { content: "\2713\00a0"; }
+
+/* ---------- Forum dan halaman penjual ---------- */
+
+.topik { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: center; }
+.topik strong { display: block; }
+.topik .tanda { display: flex; flex-wrap: wrap; gap: .375rem; margin-bottom: .375rem; }
+.topik .hitung { min-width: 4rem; color: var(--redup); font-size: .875rem; text-align: center; }
+.topik .hitung b { display: block; color: var(--tinta); font: 700 1.75rem/1 var(--angka); font-stretch: 75%; }
+.judul-balasan { margin: 1.5rem 0 0; font-size: 1.0625rem; }
+article.lembar .garis { margin: .625rem 0 1rem; }
+.judul-balasan:empty { display: none; }
+.alat-penjual { padding: .125rem 1rem; border-radius: 6px; background: var(--semu); }
+.alat-penjual .jajar { gap: 0 1.25rem; }
+.saring button[data-jumlah]::after { content: " (" attr(data-jumlah) ")"; font-weight: 400; }
+.rinci { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .25rem 1rem; margin: 0; }
+.rinci dt { color: var(--redup); font-size: .9375rem; }
+.rinci dd { margin: 0; overflow-wrap: anywhere; }
+.tiga { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.tiga > :last-child { grid-column: 1 / -1; }
+@media (min-width: 40rem) { .tiga { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tiga > :last-child { grid-column: auto; } }
+.isian textarea.pendek { min-height: 4.5rem; }

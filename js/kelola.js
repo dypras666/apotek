@@ -15,13 +15,14 @@ let saring = 'buka';
 
 ikutiMasuk(wadah, 'Halaman kelola', async orang => {
   for (const henti of berhenti.splice(0)) (await henti)?.();
-  if (!orang) { wadah.replaceChildren(bagian('Masuk sebagai penjual', buat('div', { className: 'sela' }, tombolMasuk()))); return; }
+  if (!orang) { wadah.replaceChildren(Object.assign(bagian('Masuk sebagai penjual', tombolMasuk()), { className: 'lembar pintu' })); return; }
   try {
     const kabar = kabarBaru(), tombolKeluar = buat('button', { className: 'tombol', type: 'button', textContent: 'Keluar', onclick: kejadian => jalankan(kejadian.currentTarget, kabar, keluar) });
     if (!await apakahPenjual(orang.uid)) {
-      wadah.replaceChildren(bagian('Akun ini bukan penjual',
+      wadah.replaceChildren(Object.assign(bagian('Akun ini bukan penjual',
         buat('p', { textContent: `Anda masuk sebagai ${orang.email}. Untuk menjadikannya penjual, buka Firebase Console, lalu Realtime Database. Di dalam "admin", tambahkan nomor akun di bawah ini dengan nilai true.` }),
-        buat('p', { className: 'pilih-semua sela', textContent: orang.uid }), buat('div', { className: 'jajar sela' }, tombolKeluar), kabar));
+        buat('p', { className: 'pilih-semua sela', textContent: orang.uid }), buat('div', { className: 'jajar sela' }, buat('button', { className: 'tombol utama', type: 'button', textContent: 'Salin nomor akun', onclick: () => navigator.clipboard.writeText(orang.uid).then(
+          () => { kabar.className = 'redup'; kabar.textContent = 'Nomor akun tersalin.'; }, () => { kabar.className = 'salah'; kabar.textContent = 'Tidak bisa menyalin. Blok nomornya, lalu salin sendiri.'; }) }), tombolKeluar), kabar), { className: 'lembar sedang' }));
       return;
     }
     const pesanan = buat('div', {}, memuat('Memuat pesanan')), lisensi = buat('div', {}, memuat('Memuat lisensi')), diblokir = buat('div', {}, memuat('Memuat daftar blokir'));
@@ -29,6 +30,7 @@ ikutiMasuk(wadah, 'Halaman kelola', async orang => {
     pilih.setAttribute('role', 'group');
     pilih.setAttribute('aria-label', 'Saring pesanan');
     let semua = [], tertunda = false;
+    const termasuk = (satu, kode) => (kode === 'buka' ? satu.status === 'baru' || satu.status === 'menunggu' : satu.status === kode);
     const gambarPesanan = () => {
       // Selama penjual mengetik harga, daftar tidak digambar ulang. Kalau digambar, ketikannya hilang.
       if (sedangMengetik(pesanan)) { tertunda = true; return; }
@@ -36,16 +38,21 @@ ikutiMasuk(wadah, 'Halaman kelola', async orang => {
       pilih.replaceChildren(...[['buka', 'Belum selesai'], ['lunas', 'Lunas'], ['batal', 'Dibatalkan']].map(([kode, nama]) => {
         const tombol = buat('button', { type: 'button', textContent: nama, onclick: () => { saring = kode; gambarPesanan(); } });
         tombol.setAttribute('aria-pressed', String(saring === kode));
+        // Jumlahnya ditulis lewat gaya, supaya tulisan tombolnya tetap satu kata.
+        tombol.dataset.jumlah = semua.filter(satu => termasuk(satu, kode)).length;
         return tombol;
       }));
-      const tampil = semua.filter(satu => (saring === 'buka' ? satu.status === 'baru' || satu.status === 'menunggu' : satu.status === saring)).sort((a, b) => b.dibuat - a.dibuat);
+      const tampil = semua.filter(satu => termasuk(satu, saring)).sort((a, b) => b.dibuat - a.dibuat);
       pesanan.replaceChildren(...(tampil.length > 0 ? tampil.map(kartuPesanan) : [kosong('Tidak ada pesanan di bagian ini', 'Pesanan baru muncul di sini begitu pembeli mengirimnya.')]));
     };
     pesanan.addEventListener('focusout', () => setTimeout(() => { if (tertunda) gambarPesanan(); }, 0));
-    wadah.replaceChildren(bagian('Pesanan', buat('div', { className: 'sela' }, pilih), buat('div', { className: 'sela' }, pesanan)), bagian('Lisensi', lisensi), bagian('Diblokir dari forum', diblokir), buat('div', { className: 'tumpuk' }, buat('div', { className: 'jajar' }, tombolKeluar), kabar));
+    wadah.replaceChildren(
+      buat('div', { className: 'sapa' }, buat('div', {}, buat('h2', { className: 'judul-kotak', textContent: 'Halaman penjual' }), buat('p', { className: 'redup', textContent: orang.email })),
+        buat('div', { className: 'jajar' }, buat('a', { className: 'tombol', href: 'akun.html', textContent: 'Akun saya' }), buat('a', { className: 'tombol', href: 'forum.html', textContent: 'Buka forum' }), tombolKeluar), kabar),
+      buat('div', { className: 'dua-kolom' }, bagian('Pesanan', pilih, buat('div', { className: 'sela' }, pesanan)), buat('div', { className: 'akun' }, bagian('Lisensi', lisensi), bagian('Diblokir dari forum', diblokir))));
     berhenti.push(pantauSemuaPesanan(daftar => { semua = daftar; gambarPesanan(); }, galat => pesanan.replaceChildren(gagal(galat.message))));
     if (adaServer) berhenti.push(pantauSemuaLisensi(daftar => gambarLisensi(lisensi, daftar), galat => lisensi.replaceChildren(gagal(galat.message))));
-    else lisensi.replaceChildren(buat('p', { textContent: 'Kode lisensi dibuat di komputer Anda dari kode komputer pembeli, lalu dikirim lewat WhatsApp. Caranya ada di Lisensi/README.md.' }));
+    else lisensi.replaceChildren(buat('p', { textContent: 'Buat kodenya di komputer Anda dengan node Lisensi/buat.mjs, lalu kirim lewat WhatsApp.' }));
     berhenti.push(pantauBlokir(daftar => gambarBlokir(diblokir, daftar), galat => diblokir.replaceChildren(gagal(galat.message))));
   } catch (galat) { wadah.replaceChildren(gagal(sebab(galat), () => location.reload())); }
 });
@@ -57,7 +64,7 @@ function kartuPesanan(pesanan) {
   const komputer = buat('input', { type: 'number', id: `k-${nomor}`, min: 1, max: 100, inputMode: 'numeric', value: pesanan.komputer ?? Math.max(1, (pesanan.windows ?? 0) + (pesanan.mac ?? 0)) });
   const lama = buat('select', { id: `m-${nomor}` }, ...[[0, 'Selamanya'], [365, '1 tahun'], [30, '30 hari']].map(([hari, nama]) => buat('option', { value: String(hari), textContent: nama })));
   lama.value = String(pesanan.masaHari ?? 0);
-  const catatan = buat('textarea', { id: `c-${nomor}`, maxLength: 500, value: pesanan.catatanPenjual ?? '' });
+  const catatan = buat('textarea', { id: `c-${nomor}`, className: 'pendek', maxLength: 500, value: pesanan.catatanPenjual ?? '' });
   const kirimHarga = buat('button', { className: 'tombol utama', type: 'button', textContent: pesanan.status === 'baru' ? 'Kirim harga' : 'Ubah harga', onclick: () => {
     const angka = Math.round(Number(harga.value)), kursi = Math.trunc(Number(komputer.value));
     kabar.className = 'salah';
@@ -67,16 +74,17 @@ function kartuPesanan(pesanan) {
   } });
   const tanya = (tulisan, kelas, pertanyaan, kerja) => buat('button', { className: kelas, type: 'button', textContent: tulisan, onclick: async kejadian => { const pemicu = kejadian.currentTarget; if (await yakin(...pertanyaan)) jalankan(pemicu, kabar, kerja); } });
   const kabari = `Halo ${pesanan.nama}, harga Apotek untuk ${pesanan.apotek} (${isiPesanan(pesanan)}) ${rupiah(pesanan.harga ?? 0)}, ${masa(pesanan.masaHari)}. Pembayarannya bisa lewat halaman Akun di situs kami.`;
+  const rinci = (...pasangan) => buat('dl', { className: 'rinci' }, ...pasangan.filter(Boolean).flatMap(([nama, isi]) => [buat('dt', { textContent: nama }), buat('dd', {}, isi)]));
   return buat('div', { className: 'kelompok' },
-    buat('p', {}, buat('strong', { textContent: pesanan.apotek }), ' ', cap(namaStatus[pesanan.status] ?? pesanan.status, pesanan.status === 'lunas' ? 'jadi' : buka ? 'tunggu' : '')),
-    buat('p', {}, `${isiPesanan(pesanan) || 'Tanpa perangkat'}. ${pesanan.nama}, `, buat('a', { href: `https://wa.me/${pesanan.wa}`, textContent: `WhatsApp ${pesanan.wa}` }), `, ${pesanan.email}`),
-    pesanan.catatan && buat('p', { className: 'tulisan', textContent: `Catatan pembeli: ${pesanan.catatan}` }),
-    buat('p', { className: 'kecil redup', textContent: `Dipesan ${tanggalJam(pesanan.dibuat)}, nomor ${nomor}` }),
+    buat('div', { className: 'jajar antara' }, buat('p', {}, buat('strong', { textContent: pesanan.apotek }), ' ', cap(namaStatus[pesanan.status] ?? pesanan.status, pesanan.status === 'lunas' ? 'jadi' : buka ? 'tunggu' : '')),
+      buat('p', { className: 'kecil redup', textContent: tanggalJam(pesanan.dibuat) })),
+    rinci(['Pesanan', isiPesanan(pesanan) || 'Tanpa perangkat'], ['Pembeli', pesanan.nama], ['WhatsApp', buat('a', { href: `https://wa.me/${pesanan.wa}`, textContent: pesanan.wa })], ['Email', pesanan.email],
+      pesanan.catatan && ['Catatan', pesanan.catatan], ['Nomor', nomor]),
     pesanan.bayar?.masalah && buat('p', { className: 'salah', textContent: pesanan.bayar.masalah }),
     !buka && pesanan.harga > 0 && buat('p', {}, 'Harga ', buat('strong', { textContent: rupiah(pesanan.harga) }), ` untuk ${pesanan.komputer} komputer, ${masa(pesanan.masaHari)}`),
     pesanan.status === 'lunas' && (pesanan.lisensi ? buat('p', {}, 'Kode lisensi: ', buat('strong', { className: 'pilih-semua', textContent: pesanan.lisensi }))
       : buat('p', { className: adaServer ? 'salah' : 'kecil redup', textContent: adaServer ? 'Kode lisensi sedang diterbitkan. Bila tidak muncul dalam satu menit, periksa log Cloud Functions.' : 'Minta kode komputer pembeli, buat kode lisensinya, lalu kirim lewat WhatsApp.' })),
-    buka && buat('div', { className: 'formulir' }, buat('div', { className: 'sepasang' }, isian(harga, 'Harga (Rp)'), isian(komputer, 'Jumlah komputer')), isian(lama, 'Masa berlaku'), isian(catatan, 'Catatan untuk pembeli (boleh kosong)')),
+    buka && buat('div', { className: 'formulir' }, buat('div', { className: 'tiga' }, isian(harga, 'Harga (Rp)'), isian(komputer, 'Jumlah komputer'), isian(lama, 'Masa berlaku')), isian(catatan, 'Catatan untuk pembeli (boleh kosong)')),
     buka && buat('div', { className: 'jajar' }, kirimHarga,
       pesanan.status === 'menunggu' && buat('a', { className: 'tombol', href: `https://wa.me/${pesanan.wa}?text=${encodeURIComponent(kabari)}`, textContent: 'Kabari lewat WhatsApp' }),
       pesanan.status === 'menunggu' && tanya('Tandai lunas', 'tombol', ['Tandai pesanan ini lunas?', adaServer ? 'Kode lisensi langsung diterbitkan untuk pembeli.' : 'Sesudah itu buat kode lisensinya dan kirim ke pembeli.', 'Tandai lunas'], () => ubahPesanan(nomor, { status: 'lunas' })),
